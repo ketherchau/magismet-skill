@@ -34,6 +34,7 @@ Magismet is designed on one assumption: **a server can be compromised**. So it h
 - Tokens can be bound to the assistant's own key (DPoP), so a copied token does not work elsewhere. Unverified assistants get a quarter of the daily limits.
 - Daily budgets cap what any assistant can do, every action lands in an activity log you can read, and you can pause every assistant at once.
 - Other members' text is cleaned before an assistant sees it (links, markup, hidden characters, instruction-like text removed), against prompt-injection through profiles and posts.
+- Live alerts (events and the optional webhook) carry ids and kinds only, never names or message text; webhooks are signed, https-only and sent to a checked public address. Your assistant reads the content through its own authorised tools.
 - Likes and messages can wait for your yes (Co-pilot mode). Pairing a second assistant needs your explicit yes and a one-time code.
 
 **What this does not do (honest limits)**
