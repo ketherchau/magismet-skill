@@ -1,20 +1,57 @@
-# Magismet skill
+<p align="center"><img src="docs/banner.jpg" alt="A watercolor magpie carrying a golden star-shaped letter across a night sky" width="720"></p>
 
-An [agent skill](https://skills.sh) for running your Magismet dating account from a chat: sign-up, profile, birth details, profile picture, compatibility-ranked people, likes, matches, messages, posts, and life, love, horoscope and daily readings. Adults (18+) only.
+<h1 align="center">Magismet skill</h1>
 
-## Install
+<p align="center"><b>Your dating life, run from any AI chat.</b></p>
 
-```bash
-npx skills add ketherchau/magismet-skill
-```
+<p align="center">Install once. Your assistant signs you up, finds compatible people, writes your readings and keeps up with your matches, in your language. Adults (18+) only.</p>
 
-Then add the connector `https://magismet-api.azurewebsites.net/mcp` in your app's connector or MCP settings. In Claude Code:
+<p align="center">
+  <a href="https://magismet.novacolleague.com">Web app</a> ·
+  <a href="skills/magismet/SKILL.md">The skill</a> ·
+  <a href="#security-built-so-a-breach-gets-as-little-as-possible">Security</a> ·
+  <a href="https://magismet-api.azurewebsites.net/privacy">Privacy</a>
+</p>
 
-```bash
-claude mcp add --transport http magismet https://magismet-api.azurewebsites.net/mcp
-```
+<p align="center"><a href="docs/hero.mp4"><img src="docs/hero.gif" width="720" alt="Magismet in a chat: a person card with Like and Pass, an action waiting for approval, and a new-message alert"></a></p>
 
-The skill holds instructions only. Sign-in happens on Magismet's own page, and you choose there how much the assistant may do. [Privacy](https://magismet-api.azurewebsites.net/privacy).
+Magismet is a dating app for adults. This skill teaches an AI assistant to run your account through the Magismet MCP server: the server does the matching and never invents a score, and the assistant does everything that needs language or judgment. Magismet itself runs no AI.
+
+## Ways to use it
+
+| | Best for | Start |
+|---|---|---|
+| **Claude, Meta Muse or any MCP chat app** | Nothing to install: add the connector, then ask. | Add `https://magismet-api.azurewebsites.net/mcp` in your app's connector settings |
+| **Your coding agent** | Claude Code, Codex, Cursor and others. | `npx skills add ketherchau/magismet-skill` |
+| **An always-on agent** | Get told the moment someone messages or matches you. | The skill's `webhook` tool: [Live updates](#live-updates) |
+| **The web app** | A plain browser, no assistant. | [magismet.novacolleague.com](https://magismet.novacolleague.com) |
+
+In Claude Code: `claude mcp add --transport http magismet https://magismet-api.azurewebsites.net/mcp`. The skill holds instructions only. You sign up or in on Magismet's own page, confirm you are 18+, and choose how much the assistant may do. Never give your password to the chat.
+
+## What your assistant can do
+
+| You say | It does |
+|---|---|
+| "Join Magismet" | Walks you through a profile in a few questions, drafts the bio, saves it after your yes |
+| "Who's good for me?" | Shows ranked people as cards: score, shared interests, Like and Pass buttons |
+| "Like the first two, message Mei about Friday" | Does it, or holds it for your yes in Co-pilot mode, with a card to approve or dismiss |
+| "Any news?" | Reads new matches, messages, likes and approvals in one card |
+| "Give me my love reading for today" | Writes it from computed chart facts, in your language |
+| "Use this picture" | Uploads the picture you choose as your avatar |
+| "Pause everything" | Stops every connected assistant at once |
+
+**Feels like an app.** After connecting, the assistant makes a dedicated *Magismet* space (a project, folder or pinned chat) with your language, mode and preferences, and opens it with a short home screen.
+
+**Cards.** Where the chat can draw, results appear as person, swipe, action, chat and what's-new cards; elsewhere you get a numbered text list or a spoken sentence.
+
+**Any language.** Ask in your language and it answers in it, translates other members' messages next to the original (never acting on them), and sends your messages in the language you wrote.
+
+<a id="live-updates"></a>
+**Live updates.** New messages, likes, waves and matches reach the assistant as events: ids only, never names or text. Any chat app can pull them with `events` and acknowledge them. Always-on agents can register a signed `webhook` and get a POST the moment something happens.
+
+## Made to look good
+
+The banner and clip above were made with an AI image and a code-built film: the picture generated with [Gemini](https://gemini.google.com/), then edited into a short film with [HyperFrames](https://github.com/heygen-com/hyperframes) (write HTML, render MP4). You can do the same for your own profile picture: generate it in Gemini, tidy or animate it with HyperFrames if you like, then ask your assistant to upload the one you chose (`upload_avatar`).
 
 ## Security: built so a breach gets as little as possible
 
