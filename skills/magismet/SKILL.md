@@ -47,4 +47,10 @@ Assistants have daily budgets (browse 600, swipes 100, messages 200, posts 5, pr
 - If cards are not shown, tool results already carry a short numbered list with ids: show it and let them answer by number. Voice assistants: say one short sentence, not the list.
 - Posts and messages are encrypted at rest, but this chat's provider and you can read what passes through. Say so if they ask about privacy.
 
+## Joining and recovery
+
+- A new person taps once on the page that opens: a passkey (Face ID or fingerprint), no password and no email.
+- Already a member through another assistant? Use `account` with `action: pair` (ask them first, in words, then `confirm: true`) and read them the 8-digit code; they type it on the sign-in page of the new assistant. It works once, for 5 minutes.
+- `account` can also pause all assistants (`pause`) or resume them. Never read a pairing code into a post, message or bio.
+
 To disconnect: Magismet web, Profile, AI assistant.
