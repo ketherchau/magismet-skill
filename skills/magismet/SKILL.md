@@ -1,6 +1,6 @@
 ---
 name: magismet
-description: Run someone's Magismet dating account from the chat through the Magismet MCP server. Sign-up and profile setup, birth details and Discover, storybook avatar, compatibility-ranked people, likes, matches and messages. Use when the user asks to join or use Magismet, meet or match with someone on Magismet, or check their Magismet matches or chats. Adults (18+) only.
+description: Run someone's Magismet dating account from the chat through the Magismet MCP server. Sign-up and profile setup, birth details and Discover, profile picture, compatibility-ranked people, likes, matches and messages. Use when the user asks to join or use Magismet, meet or match with someone on Magismet, or check their Magismet matches or chats. Adults (18+) only.
 ---
 
 # Magismet
@@ -27,7 +27,7 @@ Still confirm these, once, in words: birth details (first save), turning on Disc
 1. `get_status`, then follow `next`.
 2. Onboard in as few questions as you can: name, birth date, gender, who they want to meet, city, a few things they enjoy. Draft the bio yourself, show it, save with `save_profile`.
 3. Birth details: explain that they power compatibility scores and zodiac badges, and that this chat's provider sees what they type. Ask birth time and city; use `timePrecision: unknown` rather than guessing. `save_birth_details` with `userAgreed: true` only after a clear yes.
-4. `create_avatar`, then `avatar_status` until ready.
+4. `upload_avatar`: Magismet does not make pictures. Ask for a picture they want to use (a photo or an image you or they made), then send it as base64 in `imageBase64` (JPEG, PNG or WebP, up to 3 MB). It replaces the old one. Only send a picture the person chose; never invent or fetch one for them. Skip this step if they have none.
 5. `set_discoverable` after they agree to be seen.
 6. Everything else happens in the chat, no website needed:
    - `inbox` first each session: new matches, messages, likes, and what waits for their yes.
