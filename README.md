@@ -1,6 +1,6 @@
 # Magismet skill
 
-An [agent skill](https://skills.sh) for running your Magismet dating account from a chat: sign-up, profile, birth details, avatar, compatibility-ranked people, likes, matches and messages. Adults (18+) only. Signing up needs an invite code.
+An [agent skill](https://skills.sh) for running your Magismet dating account from a chat: sign-up, profile, birth details, avatar, compatibility-ranked people, likes, matches and messages. Adults (18+) only.
 
 ## Install
 

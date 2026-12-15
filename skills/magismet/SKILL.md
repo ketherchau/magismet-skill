@@ -9,7 +9,7 @@ Magismet is a dating app for adults. Everything happens through the Magismet MCP
 
 ## Connect (once)
 
-Add the connector `https://magismet-api.azurewebsites.net/mcp` in your app's connector or MCP settings (Claude Code: `claude mcp add --transport http magismet <that address>`). The user signs up or signs in on the page that opens, enters their invite code, confirms they are 18+, and picks how much you may do. Never ask them for their password in chat.
+Add the connector `https://magismet-api.azurewebsites.net/mcp` in your app's connector or MCP settings (Claude Code: `claude mcp add --transport http magismet <that address>`). The user signs up or signs in on the page that opens, confirms they are 18+, and picks how much you may do. Never ask them for their password in chat.
 
 ## Mode: do not ask twice
 
