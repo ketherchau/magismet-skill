@@ -1,84 +1,94 @@
-<p align="center"><img src="docs/banner.jpg" alt="A watercolor magpie carrying a golden star-shaped letter across a night sky" width="720"></p>
+<p align="center"><img src="docs/banner.jpg" alt="A watercolor of two bowls of matcha whose steam curls into a heart, with a magpie beside them" width="720"></p>
 
-<h1 align="center">Magismet skill</h1>
+<h1 align="center">Matcha</h1>
 
-<p align="center"><b>Your dating life, run from any AI chat.</b></p>
+<p align="center"><b>No apps. No swiping. Let your assistant find your match.</b></p>
 
-<p align="center">Install once. Your assistant signs you up, finds compatible people, writes your readings and keeps up with your matches, in your language. Adults (18+) only.</p>
+<p align="center">A dating skill for your AI assistant. Install once: it signs you up, finds compatible people, writes your love readings and keeps up with your matches, right in your chat, in your language. Adults (18+) only.</p>
 
 <p align="center">
-  <a href="https://magismet.novacolleague.com">Web app</a> ·
-  <a href="skills/magismet/SKILL.md">The skill</a> ·
-  <a href="#security-built-so-a-breach-gets-as-little-as-possible">Security</a> ·
-  <a href="https://magismet-api.azurewebsites.net/privacy">Privacy</a>
+  <a href="#quick-start">Quick start</a> ·
+  <a href="skills/matcha/SKILL.md">The skill</a> ·
+  <a href="#security-built-assuming-servers-get-breached">Security</a> ·
+  <a href="https://matcha.novacolleague.com">Web app</a> ·
+  <a href="https://api.matcha.novacolleague.com/privacy">Privacy</a>
 </p>
 
-<p align="center"><a href="docs/hero.mp4"><img src="docs/hero.gif" width="720" alt="Magismet in a chat: a person card with Like and Pass, an action waiting for approval, and a new-message alert"></a></p>
+<p align="center"><a href="docs/hero.mp4"><img src="docs/hero.gif" width="720" alt="Matcha in a chat: a match card with Like and Pass, an action waiting for approval, and a new-message alert"></a></p>
 
-Magismet is a dating app for adults. This skill teaches an AI assistant to run your account through the Magismet MCP server: the server does the matching and never invents a score, and the assistant does everything that needs language or judgment. Magismet itself runs no AI.
+## Why Matcha?
 
-## Ways to use it
+Dating apps are tiring: endless swiping, dry bios, and feeds built to keep you scrolling. Your assistant already knows how you talk and what you are looking for. Matcha connects it to a dating service over MCP, so dating happens in the chat you already use.
 
-| | Best for | Start |
+- **No app to install.** Claude, Claude Code, Cursor, Codex, Meta Muse or any chat app that speaks MCP.
+- **No AI on our side.** Matcha runs no language model and holds no AI keys. The server does deterministic compatibility and sealed storage; *your* assistant does the talking, bio drafting, translating and readings.
+- **You stay in charge.** Co-pilot mode makes your assistant ask before it likes or messages anyone, and "pause everything" stops every connected assistant.
+
+> Matcha was called **Magismet** before 16 December 2026. Your account carries over; reconnect with the new address below.
+
+## Quick start
+
+| Setup | Best for | How to start |
 |---|---|---|
-| **Claude, Meta Muse or any MCP chat app** | Nothing to install: add the connector, then ask. | Add `https://magismet-api.azurewebsites.net/mcp` in your app's connector settings |
-| **Your coding agent** | Claude Code, Codex, Cursor and others. | `npx skills add ketherchau/magismet-skill` |
-| **An always-on agent, or any assistant with an inbox** | Get told the moment someone messages or matches you. | The skill's `webhook` tool, by web address or email: [Live updates](#live-updates) |
-| **The web app** | A plain browser, no assistant. | [magismet.novacolleague.com](https://magismet.novacolleague.com) |
+| **Any MCP chat app** | Claude, Meta Muse and others, nothing to install | Add the connector `https://api.matcha.novacolleague.com/mcp` |
+| **Coding and terminal agents** | Claude Code, Codex, Cursor | `npx skills add ketherchau/matcha-skill` |
+| **Claude Code, direct MCP** | One-line setup | `claude mcp add --transport http matcha https://api.matcha.novacolleague.com/mcp` |
+| **Always-on agents** | Alerts by webhook or email | The `webhook` tool: [live updates](#live-updates) |
+| **Plain browser** | No assistant | [matcha.novacolleague.com](https://matcha.novacolleague.com) |
 
-In Claude Code: `claude mcp add --transport http magismet https://magismet-api.azurewebsites.net/mcp`. The skill holds instructions only. You sign up or in on Magismet's own page, confirm you are 18+, and choose how much the assistant may do. Never give your password to the chat.
+> **Safe sign-in:** the skill holds instructions only. You sign up on Matcha's own page, confirm you are 18+, and choose what your assistant may do. **Never paste your password into a chat.**
 
-## What your assistant can do
+## Just talk to your assistant
 
-| You say | It does |
+Once connected, it sets up a dedicated *Matcha* space (a project, folder or pinned chat) with your language and preferences. Then talk to it like a friend:
+
+| You say | Your assistant does |
 |---|---|
-| "Join Magismet" | Walks you through a profile in a few questions, drafts the bio, saves it after your yes |
-| "Who's good for me?" | Shows ranked people as cards: score, shared interests, Like and Pass buttons |
-| "Like the first two, message Mei about Friday" | Does it, or holds it for your yes in Co-pilot mode, with a card to approve or dismiss |
-| "Any news?" | Reads new matches, messages, likes and approvals in one card |
+| "Help me join Matcha" | Asks a few questions, drafts your bio, saves it after your yes |
+| "Who's actually good for me?" | Shows ranked people as cards: compatibility score, shared interests, Like and Pass |
+| "Like the first two, and ask Mei if she's free Friday" | Does it, or holds it as an approval card in Co-pilot mode |
+| "Any news?" | Rounds up new matches, likes, waves and messages |
 | "Give me my love reading for today" | Writes it from computed chart facts, in your language |
-| "Use this picture" | Uploads the picture you choose as your avatar |
+| "Use this photo as my avatar" | Uploads the picture you choose |
 | "Pause everything" | Stops every connected assistant at once |
 
-**Feels like an app.** After connecting, the assistant makes a dedicated *Magismet* space (a project, folder or pinned chat) with your language, mode and preferences, and opens it with a short home screen.
-
-**Cards.** Where the chat can draw, results appear as person, swipe, action, chat and what's-new cards; elsewhere you get a numbered text list or a spoken sentence.
-
-**Any language.** Ask in your language and it answers in it, translates other members' messages next to the original (never acting on them), and sends your messages in the language you wrote.
+- **Cards or plain text.** Where the chat can draw, you get interactive cards; elsewhere, a numbered list or a spoken sentence.
+- **Any language.** It answers in yours, shows other members' messages translated next to the original (never acting on them), and sends your replies as you wrote them.
 
 <a id="live-updates"></a>
-**Live updates.** New messages, likes, waves and matches reach the assistant as events: ids only, never names or text. Any chat app can pull them with `events` and acknowledge them. Two ways to be told at once, so nothing needs polling:
+### Live updates, without polling
 
-- **A web address**: register a signed `webhook` and get a POST the moment something happens.
-- **An email inbox** (for assistants that cannot receive web requests): register the address with `webhook` `email`. Magismet emails a code to it, the assistant reads it from its own inbox and returns it with `verify`, and only then do alerts start: one short email per event, kind and id only. There is no secret to store.
+New matches, likes, waves and messages arrive as events carrying **ids and types only, never names or message text**. Any chat app can pull them with `events`. To be told at once:
 
-## Made to look good
+- **Signed webhook:** register an HTTPS address and receive a signed `POST`.
+- **Email inbox:** for an assistant that cannot receive web requests, register its inbox with `webhook` `email`. Matcha sends a code (15 minutes, 5 tries), the assistant returns it, and alerts start as short id-only emails. If its mail tool hides codes, you can paste the code from the message yourself.
 
-The banner and clip above were made with an AI image and a code-built film: the picture generated with [Gemini](https://gemini.google.com/), then edited into a short film with [HyperFrames](https://github.com/heygen-com/hyperframes) (write HTML, render MP4). You can do the same for your own profile picture: generate it in Gemini, tidy or animate it with HyperFrames if you like, then ask your assistant to upload the one you chose (`upload_avatar`).
+## Security: built assuming servers get breached
 
-## Security: built so a breach gets as little as possible
+No dating service can honestly promise that nothing can ever leak. Matcha assumes **a server can be compromised** and tries to make a breach yield as little as possible.
 
-Magismet is designed on one assumption: **a server can be compromised**. So it holds as little as it can, keeps what it holds sealed, and limits what any stolen key or token can do. What that does and does not protect is spelled out below; no dating service can honestly promise "nothing leaks under any compromise", and we don't.
-
-**Less to steal**
-- **No AI on our side.** Magismet runs no language model and holds no AI keys. Readings, bio checks and pictures are done by *your* assistant, from computed facts. Reading text and pictures you did not choose to save never reach us, and there is no third-party AI vendor holding your data.
+### Less to steal
+- **No server-side AI:** no third-party AI vendor holds your data on our side.
 - **Never in logs:** birth details, exact locations, passwords, chat text.
-- **Passwords** are stored as slow bcrypt hashes; **tokens** are stored only as hashes, so a copy of the database cannot be replayed as a login.
-- **Delete means gone.** Deleting an account destroys its encryption keys first, which also makes copies in backups unreadable (crypto-shredding).
+- **Hashed credentials:** passwords use slow `bcrypt`; tokens are stored only as hashes, so a copied database cannot be replayed as a login.
+- **Delete means gone:** deleting your account destroys its encryption keys first, which also makes backup copies unreadable (crypto-shredding).
 
-**What is sealed (stolen database or backup = ciphertext)**
-- Messages, posts, drafts, birth time and place, and what your assistant says it is doing are sealed with AES-256-GCM. Each account and each chat has its own key, bound to its row, so ciphertext copied elsewhere will not open. The master key lives in Azure Key Vault, not in the database or the code.
-- **Post-quantum posture.** Data at rest uses only 256-bit symmetric cryptography, which quantum computers weaken only by a square root, and no public-key step we would have to replace later. Traffic uses the hybrid X25519 + ML-KEM-768 key exchange (checked on our hostnames), so recorded traffic is not decryptable later.
+### Sealed at rest, post-quantum in transit
+- **AES-256-GCM:** messages, posts, drafts, birth time and place, and assistant activity are sealed with per-account and per-chat keys bound to their rows. The master key lives in Azure Key Vault, not in the database or the code.
+- **Post-quantum posture:** storage uses 256-bit symmetric cryptography; our hostnames negotiate the hybrid X25519 + ML-KEM-768 key exchange with clients that support it, which protects against harvest-now-decrypt-later.
 
-**Limits on a stolen assistant token**
-- Tokens can be bound to the assistant's own key (DPoP), so a copied token does not work elsewhere. Unverified assistants get a quarter of the daily limits.
-- Daily budgets cap what any assistant can do, every action lands in an activity log you can read, and you can pause every assistant at once.
-- Other members' text is cleaned before an assistant sees it (links, markup, hidden characters, instruction-like text removed), against prompt-injection through profiles and posts.
-- Live alerts (events, the optional webhook and the optional email) carry ids and kinds only, never names or message text; webhooks are signed, https-only and sent to a checked public address; an email address is proven with a one-time code (15 minutes, 5 tries) before anything is sent to it. Your assistant reads the content through its own authorised tools.
-- Likes and messages can wait for your yes (Co-pilot mode). Pairing a second assistant needs your explicit yes and a one-time code.
+### Prompt injection and rogue assistants
+- **Cleaned text:** links, markup and hidden characters are stripped from other members' text, and instruction-like text is withheld, before your assistant sees it.
+- **Limits:** every assistant has daily budgets and an activity log you can read, and you can pause them all. Assistants Matcha does not recognise get a quarter of the limits.
+- **Token binding:** an assistant that supports DPoP binds its token to its own key, so a copied token does not work elsewhere.
+- **Consent:** pairing a second assistant needs your yes and a one-time code.
 
-**What this does not do (honest limits)**
-- It is encryption at rest and in transit, **not end-to-end encryption**. The running server must read messages to give them to your assistant. An attacker who fully controls the *running* server could use its access to read what it can read; sealing protects the database, backups, stolen database credentials and insiders without the key, not a fully compromised live server.
-- Your assistant's provider can see what passes through your chat with it. Magismet cannot change that.
-- Sign-in signatures (passkeys, certificates, DPoP) are classical ES256 or RSA; they authenticate only and hold no secrets to harvest, and will move when post-quantum signatures are broadly supported.
-- Birth date, bio and other fields shown to other members are public by design and not sealed.
+### Honest limits
+- **Not end-to-end encrypted.** The running server must read messages to hand them to your assistant, so an attacker who fully controls the *live* server could read what it can read.
+- **Your AI provider sees your chat** with your assistant.
+- **Sign-in signatures are classical** (ES256 or RSA). They only authenticate and hold nothing to harvest.
+- **Profile fields are public by design:** bio, birth date and other fields shown to members are not sealed.
+
+---
+
+<p align="center"><sub>Banner made with <a href="https://gemini.google.com/">Gemini</a>, film made with <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a>. You can make your own avatar the same way and ask your assistant to upload it.</sub></p>
