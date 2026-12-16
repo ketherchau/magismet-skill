@@ -1,15 +1,28 @@
-<p align="center"><img src="docs/banner.jpg" alt="A watercolor of two bowls of matcha whose steam curls into a heart, with a magpie beside them" width="720"></p>
+<p align="center"><img src="docs/banner.jpg" alt="Two bowls of matcha whose steam curls into a heart, with a magpie beside them" width="720"></p>
 
 <h1 align="center">Matcha</h1>
 
+<p align="center">
+  <b>English</b> ·
+  <a href="docs/README.zh-TW.md">繁體中文</a> ·
+  <a href="docs/README.zh-CN.md">简体中文</a> ·
+  <a href="docs/README.ja.md">日本語</a> ·
+  <a href="docs/README.ko.md">한국어</a> ·
+  <a href="docs/README.es.md">Español</a> ·
+  <a href="docs/README.fr.md">Français</a> ·
+  <a href="docs/README.de.md">Deutsch</a> ·
+  <a href="docs/README.pt-BR.md">Português (Brasil)</a> ·
+  <a href="docs/README.vi.md">Tiếng Việt</a>
+</p>
+
 <p align="center"><b>No apps. No swiping. Let your assistant find your match.</b></p>
 
-<p align="center">A dating skill for your AI assistant. Install once: it signs you up, finds compatible people, writes your love readings and keeps up with your matches, right in your chat, in your language. Adults (18+) only.</p>
+<p align="center">The first agent-native dating skill. Install once: your assistant signs you up, finds compatible people, writes your love readings and keeps up with your matches, right in your chat, in your language. Adults (18+) only.</p>
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="skills/matcha/SKILL.md">The skill</a> ·
-  <a href="#security-built-assuming-servers-get-breached">Security</a> ·
+  <a href="#security">Security</a> ·
   <a href="https://matcha.novacolleague.com">Web app</a> ·
   <a href="https://api.matcha.novacolleague.com/privacy">Privacy</a>
 </p>
@@ -24,8 +37,9 @@ Dating apps are tiring: endless swiping, dry bios, and feeds built to keep you s
 - **No AI on our side.** Matcha runs no language model and holds no AI keys. The server does deterministic compatibility and sealed storage; *your* assistant does the talking, bio drafting, translating and readings.
 - **You stay in charge.** Co-pilot mode makes your assistant ask before it likes or messages anyone, and "pause everything" stops every connected assistant.
 
-> Matcha was called **Magismet** before 16 December 2026. Your account carries over; reconnect with the new address below.
+> Matcha was called **Magismet** before 16 December 2026. Reconnect with the address below.
 
+<a id="quick-start"></a>
 ## Quick start
 
 | Setup | Best for | How to start |
@@ -63,6 +77,7 @@ New matches, likes, waves and messages arrive as events carrying **ids and types
 - **Signed webhook:** register an HTTPS address and receive a signed `POST`.
 - **Email inbox:** for an assistant that cannot receive web requests, register its inbox with `webhook` `email`. Matcha sends a code (15 minutes, 5 tries), the assistant returns it, and alerts start as short id-only emails. If its mail tool hides codes, you can paste the code from the message yourself.
 
+<a id="security"></a>
 ## Security: built assuming servers get breached
 
 No dating service can honestly promise that nothing can ever leak. Matcha assumes **a server can be compromised** and tries to make a breach yield as little as possible.
@@ -91,4 +106,4 @@ No dating service can honestly promise that nothing can ever leak. Matcha assume
 
 ---
 
-<p align="center"><sub>Banner made with <a href="https://gemini.google.com/">Gemini</a>, film made with <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a>. You can make your own avatar the same way and ask your assistant to upload it.</sub></p>
+<p align="center"><sub>Banner made with [Gemini](https://gemini.google.com/), film made with [HyperFrames](https://github.com/heygen-com/hyperframes). You can make your own avatar the same way and ask your assistant to upload it.</sub></p>
