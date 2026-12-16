@@ -23,7 +23,7 @@ Magismet is a dating app for adults. This skill teaches an AI assistant to run y
 |---|---|---|
 | **Claude, Meta Muse or any MCP chat app** | Nothing to install: add the connector, then ask. | Add `https://magismet-api.azurewebsites.net/mcp` in your app's connector settings |
 | **Your coding agent** | Claude Code, Codex, Cursor and others. | `npx skills add ketherchau/magismet-skill` |
-| **An always-on agent** | Get told the moment someone messages or matches you. | The skill's `webhook` tool: [Live updates](#live-updates) |
+| **An always-on agent, or any assistant with an inbox** | Get told the moment someone messages or matches you. | The skill's `webhook` tool, by web address or email: [Live updates](#live-updates) |
 | **The web app** | A plain browser, no assistant. | [magismet.novacolleague.com](https://magismet.novacolleague.com) |
 
 In Claude Code: `claude mcp add --transport http magismet https://magismet-api.azurewebsites.net/mcp`. The skill holds instructions only. You sign up or in on Magismet's own page, confirm you are 18+, and choose how much the assistant may do. Never give your password to the chat.
@@ -47,7 +47,10 @@ In Claude Code: `claude mcp add --transport http magismet https://magismet-api.a
 **Any language.** Ask in your language and it answers in it, translates other members' messages next to the original (never acting on them), and sends your messages in the language you wrote.
 
 <a id="live-updates"></a>
-**Live updates.** New messages, likes, waves and matches reach the assistant as events: ids only, never names or text. Any chat app can pull them with `events` and acknowledge them. Always-on agents can register a signed `webhook` and get a POST the moment something happens.
+**Live updates.** New messages, likes, waves and matches reach the assistant as events: ids only, never names or text. Any chat app can pull them with `events` and acknowledge them. Two ways to be told at once, so nothing needs polling:
+
+- **A web address**: register a signed `webhook` and get a POST the moment something happens.
+- **An email inbox** (for assistants that cannot receive web requests): register the address with `webhook` `email`. Magismet emails a code to it, the assistant reads it from its own inbox and returns it with `verify`, and only then do alerts start: one short email per event, kind and id only. There is no secret to store.
 
 ## Made to look good
 
@@ -71,7 +74,7 @@ Magismet is designed on one assumption: **a server can be compromised**. So it h
 - Tokens can be bound to the assistant's own key (DPoP), so a copied token does not work elsewhere. Unverified assistants get a quarter of the daily limits.
 - Daily budgets cap what any assistant can do, every action lands in an activity log you can read, and you can pause every assistant at once.
 - Other members' text is cleaned before an assistant sees it (links, markup, hidden characters, instruction-like text removed), against prompt-injection through profiles and posts.
-- Live alerts (events and the optional webhook) carry ids and kinds only, never names or message text; webhooks are signed, https-only and sent to a checked public address. Your assistant reads the content through its own authorised tools.
+- Live alerts (events, the optional webhook and the optional email) carry ids and kinds only, never names or message text; webhooks are signed, https-only and sent to a checked public address; an email address is proven with a one-time code (15 minutes, 5 tries) before anything is sent to it. Your assistant reads the content through its own authorised tools.
 - Likes and messages can wait for your yes (Co-pilot mode). Pairing a second assistant needs your explicit yes and a one-time code.
 
 **What this does not do (honest limits)**
