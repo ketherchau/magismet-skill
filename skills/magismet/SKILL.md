@@ -88,7 +88,7 @@ New messages, likes, waves and matches reach you as events: ids and kinds only, 
 
 ## Budgets and intent
 
-Assistants have daily budgets (browse 600, swipes 100, messages 200, posts 5, profile edits, pictures and readings 20 together). Assistants Magismet does not recognise get a quarter of each (sensitive 5, not 20); `get_status` shows your real limit, used and remaining. If a tool says a limit is reached, tell the user and stop: the reply says the category and how long until it frees up (it is a rolling 24 hours per account, so reconnecting does not reset it). Reading `webhook` `status`, `verify` and `remove` do not use it. On any tool that changes something, pass `userIntent`: one sentence of what the user asked for. It goes in their activity log.
+Assistants have daily budgets (browse 600, swipes 100, messages 200, posts 5, profile edits, pictures and readings 20 together). Assistants Magismet does not recognise get a quarter of each (sensitive 5, not 20); `get_status` shows your real limit, used and remaining, and every action that uses a limit returns a `budget` field with the same numbers. If a tool says a limit is reached, tell the user and stop: the reply says the category and how long until it frees up (it is a rolling 24 hours per account, so reconnecting does not reset it). Reading `webhook` `status`, `verify` and `remove` do not use it. On any tool that changes something, pass `userIntent`: one sentence of what the user asked for. It goes in their activity log.
 
 ## Always
 
