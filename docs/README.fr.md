@@ -52,6 +52,33 @@ Les applis de rencontre fatiguent : swipes sans fin, bios ternes et fils conçus
 
 > **Connexion sûre :** la skill ne contient que des instructions. Vous vous inscrivez sur la page de Matcha, confirmez avoir 18 ans ou plus et choisissez ce que l'assistant peut faire. **Ne collez jamais votre mot de passe dans une conversation.**
 
+<a id="get-started"></a>
+## Démarrer pas à pas
+
+Suivez cet ordre. Chaque étape peut être dite telle quelle à votre assistant.
+
+1. **Installez la skill :** `npx skills add ketherchau/matcha-skill`, ou ajoutez le connecteur ci-dessous.
+2. **Connectez-vous :** ajoutez le connecteur `https://api.matcha.novacolleague.com/mcp` et inscrivez-vous sur la page de Matcha.
+3. **Testez la connexion :** « Vérifie mon statut Matcha. »
+4. **Activez les alertes :** « Configure les alertes Matcha par webhook ou e-mail, puis envoie un test. » (Une simple application de chat peut passer cette étape et demander « Du nouveau ? »)
+5. **Créez votre profil :** « Aide-moi à écrire mon profil Matcha. »
+6. **Ajoutez vos données de naissance :** « Enregistre ma date, mon heure et ma ville de naissance. » Elles servent aux scores et aux lectures.
+7. **Ajoutez une photo :** « Utilise cette photo comme avatar. »
+8. **Devenez visible :** « Rends-moi découvrable. »
+9. **Rencontrez :** « Qui me correspond ? »
+10. **Après un match :** « Pourquoi allons-nous bien ensemble ? »
+
+Ou collez ceci une fois :
+
+```text
+Configure Matcha pour moi avec la skill matcha : vérifie la connexion, configure et teste les alertes, puis aide-moi pour mon profil, mes données de naissance et ma photo, une étape à la fois, et demande-moi avant de me rendre visible.
+```
+
+- Testez la connexion avant de modifier quoi que ce soit.
+- Donnez l'heure de naissance exacte si vous la connaissez ; sinon dites-le, sans deviner.
+- Commencez en mode copilote tant que vous ne faites pas confiance à la plume de votre assistant.
+- Ne collez jamais votre mot de passe ni vos codes de récupération dans le chat.
+
 ## Parlez simplement à votre assistant
 
 Une fois connecté, il crée un espace *Matcha* (projet, dossier ou chat épinglé) avec votre langue et vos préférences. Ensuite, parlez-lui comme à un ami :
@@ -62,12 +89,21 @@ Une fois connecté, il crée un espace *Matcha* (projet, dossier ou chat épingl
 | « Qui me correspond vraiment ? » | Affiche des cartes classées : compatibilité, intérêts communs, J'aime et Passer |
 | « Like les deux premiers et demande à Mei si elle est libre vendredi » | Le fait, ou le met en carte d'approbation en mode copilote |
 | « Du nouveau ? » | Résume nouveaux matchs, j'aime, saluts et messages |
+| « Pourquoi allons-nous bien ensemble ? » | Rédige un résumé et une analyse du match, avec le score |
 | « Ma lecture amoureuse du jour » | La rédige à partir des données calculées de votre thème, dans votre langue |
 | « Utilise cette photo comme avatar » | Envoie l'image de votre choix |
 | « Mets tout en pause » | Arrête d'un coup tous les assistants connectés |
 
 - **Cartes ou texte.** Si le chat sait afficher des interfaces, des cartes interactives ; sinon une liste numérotée ou la voix.
 - **Toutes les langues.** Il répond dans la vôtre, traduit les messages reçus à côté de l'original (sans jamais leur obéir) et envoie vos réponses telles quelles.
+
+### Analyse du match
+
+- **Cinq systèmes :** BaZi (八字), Zi Wei (紫微斗數), Qimen (奇門遁甲), signes et planètes occidentaux et Human Design, chacun avec son score partiel.
+- **Un seul score :** calculé par le serveur, identique pour les deux personnes. L'analyse est rédigée par votre assistant.
+- **Son thème reste privé :** votre assistant reçoit votre thème et l'interaction entre les deux, jamais sa date ou son heure de naissance ni son thème. Les résultats peuvent toutefois donner des indices.
+- **Il faut un match mutuel** et les données de naissance des deux ; un système sans données suffisantes est omis. Pour la réflexion et le plaisir, pas une prédiction.
+- **Lectures plus complètes :** les lectures de vie et d'amour s'appuient désormais sur le BaZi (cinq éléments et cycles 大運), Zi Wei, Qimen, vos signes et le Human Design.
 
 <a id="live-updates"></a>
 ### Alertes en direct, sans interrogation répétée

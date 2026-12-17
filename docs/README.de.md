@@ -52,6 +52,33 @@ Dating-Apps ermüden: endloses Swipen, blasse Profile und Feeds, die dich beim S
 
 > **Sichere Anmeldung:** Der Skill enthält nur Anweisungen. Du registrierst dich auf Matchas eigener Seite, bestätigst, dass du 18+ bist, und legst fest, was dein Assistent darf. **Füge dein Passwort nie in einen Chat ein.**
 
+<a id="get-started"></a>
+## Schritt für Schritt starten
+
+In dieser Reihenfolge. Jeden Schritt kannst du deinem Assistenten genau so sagen.
+
+1. **Skill installieren:** `npx skills add ketherchau/matcha-skill` oder den Konnektor unten hinzufügen.
+2. **Verbinden und anmelden:** Konnektor `https://api.matcha.novacolleague.com/mcp` hinzufügen und auf Matchas eigener Seite registrieren.
+3. **Verbindung testen:** „Prüf meinen Matcha-Status.“
+4. **Benachrichtigungen einschalten:** „Richte Matcha-Benachrichtigungen per Webhook oder E-Mail ein und schick einen Test.“ (Eine normale Chat-App kann das überspringen und fragt einfach „Gibt es Neues?“)
+5. **Profil anlegen:** „Hilf mir, mein Matcha-Profil zu schreiben.“
+6. **Geburtsdaten ergänzen:** „Speichere mein Geburtsdatum, die Uhrzeit und die Stadt.“ Darauf beruhen Werte und Deutungen.
+7. **Foto hinzufügen:** „Nimm dieses Foto als Avatar.“
+8. **Sichtbar werden:** „Mach mich auffindbar.“
+9. **Leute kennenlernen:** „Wer passt zu mir?“
+10. **Nach einem Match:** „Warum passen wir zusammen?“
+
+Oder füge einmal das ein:
+
+```text
+Richte Matcha mit der matcha-Skill für mich ein: Verbindung prüfen, Benachrichtigungen einrichten und testen, dann Profil, Geburtsdaten und Foto Schritt für Schritt, und frag mich, bevor du mich sichtbar machst.
+```
+
+- Teste die Verbindung, bevor du etwas änderst.
+- Gib die genaue Geburtszeit an, wenn du sie kennst; sonst sag das und rate nicht.
+- Starte im Copilot-Modus, bis du dem Schreibstil deines Assistenten vertraust.
+- Füge nie Passwort oder Wiederherstellungscodes in den Chat ein.
+
 ## Sprich einfach mit deinem Assistenten
 
 Nach dem Verbinden legt er einen eigenen *Matcha*-Bereich an (Projekt, Ordner oder angehefteter Chat) mit deiner Sprache und deinen Vorlieben. Dann redest du mit ihm wie mit einem Freund:
@@ -62,12 +89,21 @@ Nach dem Verbinden legt er einen eigenen *Matcha*-Bereich an (Projekt, Ordner od
 | „Wer passt wirklich zu mir?“ | zeigt Karten in Rangfolge: Passung, gemeinsame Interessen, Gefällt mir und Weiter |
 | „Like die ersten zwei und frag Mei, ob sie Freitag Zeit hat“ | erledigt es oder legt es im Co-Pilot-Modus zur Freigabe vor |
 | „Gibt's was Neues?“ | fasst neue Matches, Likes, Grüße und Nachrichten zusammen |
+| „Warum passen wir zusammen?“ | Schreibt Zusammenfassung und Analyse des Matches samt Wert |
 | „Meine Liebesdeutung für heute“ | schreibt sie aus berechneten Horoskopdaten in deiner Sprache |
 | „Nimm dieses Foto als Avatar“ | lädt das gewählte Bild hoch |
 | „Alles pausieren“ | stoppt alle verbundenen Assistenten auf einmal |
 
 - **Karten oder Text.** Kann der Chat zeichnen, gibt es interaktive Karten, sonst eine nummerierte Liste oder Sprache.
 - **Jede Sprache.** Er antwortet in deiner, zeigt fremde Nachrichten übersetzt neben dem Original (ohne ihnen zu folgen) und sendet deine Antworten so, wie du sie schreibst.
+
+### Match-Analyse
+
+- **Fünf Systeme:** BaZi (八字), Zi Wei (紫微斗數), Qimen (奇門遁甲), westliche Zeichen und Planeten sowie Human Design, jeweils mit Teilwert.
+- **Ein Wert:** Der Server berechnet ihn, beide sehen dieselbe Zahl. Die Analyse schreibt dein Assistent.
+- **Das andere Horoskop bleibt privat:** Dein Assistent erhält dein eigenes und das Zusammenspiel beider, nie Geburtsdatum, Uhrzeit oder Horoskop der anderen Person. Die Ergebnisse können trotzdem Hinweise geben.
+- **Braucht ein gegenseitiges Match** und Geburtsdaten von beiden; Systeme ohne ausreichende Daten entfallen. Zum Nachdenken und zum Spaß, keine Vorhersage.
+- **Ausführlichere Deutungen:** Lebens- und Liebesdeutungen nutzen jetzt BaZi (mit fünf Elementen und 大運-Zyklen), Zi Wei, Qimen, deine Zeichen und Human Design.
 
 <a id="live-updates"></a>
 ### Live-Updates ohne ständiges Abfragen

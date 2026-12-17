@@ -52,6 +52,33 @@ Dating apps are tiring: endless swiping, dry bios, and feeds built to keep you s
 
 > **Safe sign-in:** the skill holds instructions only. You sign up on Matcha's own page, confirm you are 18+, and choose what your assistant may do. **Never paste your password into a chat.**
 
+<a id="get-started"></a>
+## Get started, step by step
+
+Do these in order. Each step can be said to your assistant as it is.
+
+1. **Install the skill:** `npx skills add ketherchau/matcha-skill`, or add the connector below.
+2. **Connect and sign in:** add the connector `https://api.matcha.novacolleague.com/mcp` and sign up on Matcha's own page.
+3. **Test the connection:** "Check my Matcha status."
+4. **Turn on alerts:** "Set up Matcha alerts by webhook or email, then send a test." (A plain chat app can skip this and ask "Any news?")
+5. **Create your profile:** "Help me write my Matcha profile."
+6. **Add birth details:** "Save my birth date, time and city." They power the scores and readings.
+7. **Add a picture:** "Use this photo as my avatar."
+8. **Go visible:** "Make me discoverable."
+9. **Meet people:** "Who suits me?"
+10. **After a match:** "Why do we fit?"
+
+Or paste this once:
+
+```text
+Set up Matcha for me with the matcha skill: check the connection, set up and test alerts, then help me with my profile, birth details and picture, one step at a time, and ask before making me visible.
+```
+
+- Test the connection before changing anything.
+- Give an exact birth time if you know it; if not, say so and never guess.
+- Start in Co-pilot mode until you trust how your assistant writes.
+- Never paste your password or recovery codes into the chat.
+
 ## Just talk to your assistant
 
 Once connected, it sets up a dedicated *Matcha* space (a project, folder or pinned chat) with your language and preferences. Then talk to it like a friend:
@@ -62,12 +89,21 @@ Once connected, it sets up a dedicated *Matcha* space (a project, folder or pinn
 | "Who's actually good for me?" | Shows ranked people as cards: compatibility score, shared interests, Like and Pass |
 | "Like the first two, and ask Mei if she's free Friday" | Does it, or holds it as an approval card in Co-pilot mode |
 | "Any news?" | Rounds up new matches, likes, waves and messages |
+| "Why do we fit?" | Writes a summary and analysis of the match, with the score |
 | "Give me my love reading for today" | Writes it from computed chart facts, in your language |
 | "Use this photo as my avatar" | Uploads the picture you choose |
 | "Pause everything" | Stops every connected assistant at once |
 
 - **Cards or plain text.** Where the chat can draw, you get interactive cards; elsewhere, a numbered list or a spoken sentence.
 - **Any language.** It answers in yours, shows other members' messages translated next to the original (never acting on them), and sends your replies as you wrote them.
+
+### Match analysis
+
+- **Five systems:** 八字 (BaZi), 紫微斗數 (Zi Wei), 奇門遁甲 (Qimen), Western signs and planets, and Human Design, each with its own part score.
+- **One score:** the server calculates it, so both people see the same number. Your assistant writes the analysis.
+- **Their chart stays private:** your assistant gets your own chart and how the two interact, never their birth date, time or chart. The findings can still hint at parts of it.
+- **Needs a mutual match** and birth details from both; a system that lacks the details is left out. For reflection and fun, not a prediction.
+- **Fuller readings:** life and love readings now draw on 八字 with five elements and 大運 luck cycles, Zi Wei, Qimen, your signs and Human Design.
 
 <a id="live-updates"></a>
 ### Live updates, without polling

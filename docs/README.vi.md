@@ -52,6 +52,33 @@
 
 > **Đăng nhập an toàn:** skill chỉ chứa hướng dẫn. Bạn đăng ký trên trang của chính Matcha, xác nhận đủ 18 tuổi và chọn những gì trợ lý được làm. **Đừng bao giờ dán mật khẩu vào khung chat.**
 
+<a id="get-started"></a>
+## Bắt đầu từng bước
+
+Làm theo thứ tự. Mỗi bước bạn có thể nói y nguyên với trợ lý.
+
+1. **Cài skill:** `npx skills add ketherchau/matcha-skill`, hoặc thêm connector bên dưới.
+2. **Kết nối và đăng nhập:** thêm connector `https://api.matcha.novacolleague.com/mcp` và đăng ký trên trang của Matcha.
+3. **Kiểm tra kết nối:** “Xem trạng thái Matcha của tôi.”
+4. **Bật thông báo:** “Cài thông báo Matcha qua webhook hoặc email rồi gửi thử.” (Ứng dụng chat thường có thể bỏ qua và hỏi “Có gì mới không?”)
+5. **Tạo hồ sơ:** “Giúp tôi viết hồ sơ Matcha.”
+6. **Thêm thông tin sinh:** “Lưu ngày, giờ và thành phố nơi tôi sinh.” Điểm số và luận giải dựa vào đó.
+7. **Thêm ảnh:** “Dùng ảnh này làm ảnh đại diện.”
+8. **Hiện hồ sơ:** “Cho mọi người thấy tôi.”
+9. **Gặp gỡ:** “Ai hợp với tôi?”
+10. **Sau khi ghép đôi:** “Vì sao chúng tôi hợp nhau?”
+
+Hoặc dán đoạn này một lần:
+
+```text
+Thiết lập Matcha cho tôi bằng skill matcha: kiểm tra kết nối, cài và thử thông báo, rồi giúp tôi làm hồ sơ, thông tin sinh và ảnh, từng bước một, và hỏi tôi trước khi cho người khác thấy.
+```
+
+- Kiểm tra kết nối trước khi thay đổi bất cứ điều gì.
+- Cung cấp giờ sinh chính xác nếu biết; nếu không thì nói rõ, đừng đoán.
+- Dùng chế độ đồng lái cho đến khi bạn tin cách trợ lý viết.
+- Đừng bao giờ dán mật khẩu hay mã khôi phục vào khung chat.
+
 ## Cứ nói với trợ lý của bạn
 
 Sau khi kết nối, trợ lý tạo một không gian *Matcha* riêng (dự án, thư mục hoặc cuộc chat ghim) lưu ngôn ngữ và sở thích của bạn. Rồi cứ trò chuyện như với bạn bè:
@@ -62,12 +89,21 @@ Sau khi kết nối, trợ lý tạo một không gian *Matcha* riêng (dự án
 | "Ai thật sự hợp với tôi?" | Hiện thẻ xếp hạng: điểm hợp, sở thích chung, nút Thích và Bỏ qua |
 | "Thích hai người đầu và hỏi Mei thứ Sáu có rảnh không" | Thực hiện, hoặc giữ thành thẻ chờ duyệt ở chế độ lái phụ |
 | "Có gì mới không?" | Tổng hợp cặp mới, lượt thích, lời chào và tin nhắn |
+| “Vì sao chúng tôi hợp nhau?” | Viết tóm tắt và phân tích cặp đôi, kèm điểm số |
 | "Xem tình duyên hôm nay cho tôi" | Viết từ dữ liệu lá số đã tính, bằng ngôn ngữ của bạn |
 | "Dùng ảnh này làm ảnh đại diện" | Tải lên ảnh bạn chọn |
 | "Tạm dừng tất cả" | Dừng cùng lúc mọi trợ lý đã kết nối |
 
 - **Thẻ hoặc chữ.** Khung chat vẽ được thì hiện thẻ tương tác, không thì danh sách đánh số hoặc giọng nói.
 - **Ngôn ngữ nào cũng được.** Trả lời bằng tiếng của bạn, hiện bản dịch tin nhắn của người khác cạnh bản gốc (không làm theo nội dung đó) và gửi câu trả lời đúng như bạn viết.
+
+### Phân tích ghép đôi
+
+- **Năm hệ thống:** Bát Tự (八字), Tử Vi Đẩu Số (紫微斗數), Kỳ Môn Độn Giáp (奇門遁甲), cung và hành tinh phương Tây, và Human Design, mỗi hệ có điểm thành phần.
+- **Một điểm số:** máy chủ tính nên cả hai thấy cùng một con số. Trợ lý của bạn viết phần phân tích.
+- **Lá số của người kia được giữ kín:** trợ lý chỉ nhận lá số của bạn và sự tương tác giữa hai người, không bao giờ nhận ngày, giờ sinh hay lá số của họ. Kết quả vẫn có thể gợi ý một phần.
+- **Cần ghép đôi hai chiều** và thông tin sinh của cả hai; hệ nào thiếu dữ liệu sẽ được bỏ qua. Để tham khảo và giải trí, không phải tiên đoán.
+- **Luận giải đầy đủ hơn:** luận giải đời sống và tình duyên nay dựa trên Bát Tự (ngũ hành và đại vận), Tử Vi, Kỳ Môn, cung hoàng đạo và Human Design.
 
 <a id="live-updates"></a>
 ### Thông báo trực tiếp, không cần hỏi liên tục

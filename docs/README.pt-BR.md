@@ -52,6 +52,33 @@ Apps de namoro cansam: deslizar sem fim, bios sem graça e feeds feitos para pre
 
 > **Login seguro:** a skill contém apenas instruções. Você se cadastra na página do próprio Matcha, confirma que tem 18 anos ou mais e escolhe o que o assistente pode fazer. **Nunca cole sua senha em um chat.**
 
+<a id="get-started"></a>
+## Comece passo a passo
+
+Siga esta ordem. Cada passo pode ser dito assim mesmo ao seu assistente.
+
+1. **Instale a skill:** `npx skills add ketherchau/matcha-skill`, ou adicione o conector abaixo.
+2. **Conecte e entre:** adicione o conector `https://api.matcha.novacolleague.com/mcp` e cadastre-se na página do próprio Matcha.
+3. **Teste a conexão:** “Veja meu status no Matcha.”
+4. **Ative os avisos:** “Configure os avisos do Matcha por webhook ou e-mail e envie um teste.” (Um app de chat comum pode pular e perguntar “Alguma novidade?”)
+5. **Crie seu perfil:** “Me ajude a escrever meu perfil no Matcha.”
+6. **Adicione dados de nascimento:** “Salve minha data, hora e cidade de nascimento.” Deles vêm as notas e leituras.
+7. **Adicione uma foto:** “Use esta foto como avatar.”
+8. **Fique visível:** “Deixe que me descubram.”
+9. **Conheça pessoas:** “Quem combina comigo?”
+10. **Depois de um match:** “Por que combinamos?”
+
+Ou cole isto uma vez:
+
+```text
+Configure o Matcha para mim com a skill matcha: verifique a conexão, configure e teste os avisos, depois me ajude com perfil, dados de nascimento e foto, um passo por vez, e pergunte antes de me deixar visível.
+```
+
+- Teste a conexão antes de mudar qualquer coisa.
+- Informe a hora exata de nascimento se souber; se não, diga e não chute.
+- Comece no modo copiloto até confiar em como o assistente escreve.
+- Nunca cole sua senha ou códigos de recuperação no chat.
+
 ## É só conversar com seu assistente
 
 Depois de conectado, ele cria um espaço *Matcha* (projeto, pasta ou chat fixado) com seu idioma e preferências. Aí é só falar como com um amigo:
@@ -62,12 +89,21 @@ Depois de conectado, ele cria um espaço *Matcha* (projeto, pasta ou chat fixado
 | "Quem combina mesmo comigo?" | Mostra cartões em ordem: compatibilidade, interesses em comum, Curtir e Passar |
 | "Curta os dois primeiros e pergunte à Mei se ela está livre sexta" | Faz, ou deixa como cartão de aprovação no modo copiloto |
 | "Alguma novidade?" | Reúne novos matches, curtidas, acenos e mensagens |
+| “Por que combinamos?” | Escreve um resumo e a análise do match, com a nota |
 | "Minha leitura de amor de hoje" | Escreve a partir dos dados calculados do seu mapa, no seu idioma |
 | "Use esta foto como avatar" | Envia a imagem que você escolher |
 | "Pausar tudo" | Para de uma vez todos os assistentes conectados |
 
 - **Cartões ou texto.** Se o chat desenha interfaces, cartões interativos; senão, lista numerada ou voz.
 - **Qualquer idioma.** Responde no seu, mostra as mensagens dos outros traduzidas ao lado do original (sem obedecer a elas) e envia suas respostas como você escreveu.
+
+### Análise do match
+
+- **Cinco sistemas:** BaZi (八字), Zi Wei (紫微斗數), Qimen (奇門遁甲), signos e planetas ocidentais e Desenho Humano, cada um com sua nota parcial.
+- **Uma só nota:** o servidor calcula, e as duas pessoas veem o mesmo número. A análise é escrita pelo seu assistente.
+- **O mapa da outra pessoa é privado:** seu assistente recebe o seu mapa e como os dois interagem, nunca a data, a hora ou o mapa dela. Os resultados ainda podem dar pistas.
+- **Exige match mútuo** e dados de nascimento dos dois; um sistema sem dados suficientes fica de fora. É para reflexão e diversão, não uma previsão.
+- **Leituras mais completas:** as de vida e amor agora usam BaZi (com os cinco elementos e os ciclos 大運), Zi Wei, Qimen, seus signos e Desenho Humano.
 
 <a id="live-updates"></a>
 ### Avisos ao vivo, sem consultas repetidas
