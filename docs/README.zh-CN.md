@@ -23,8 +23,8 @@
   <a href="#quick-start">快速开始</a> ·
   <a href="../skills/matcha/SKILL.md">技能文件</a> ·
   <a href="#security">安全</a> ·
-  <a href="https://matcha.novacolleague.com">网页版</a> ·
-  <a href="https://api.matcha.novacolleague.com/privacy">隐私政策</a>
+  <a href="https://matcha.vitapia.app">我的账户</a> ·
+  <a href="https://api.matcha.vitapia.app/privacy">隐私政策</a>
 </p>
 
 <p align="center"><a href="hero.mp4"><img src="hero.gif" width="720" alt="对话中的 Matcha：可点喜欢或跳过的配对卡片、等待你批准的操作，以及新消息提醒"></a></p>
@@ -37,18 +37,17 @@
 - **我们这端没有 AI。** Matcha 不运行任何语言模型，也不持有 AI 密钥。服务器只做规则固定的匹配计算和加密存储；聊天、起草自我介绍、翻译和解读都由*你的*助理完成。
 - **决定权在你。** 副驾模式下，助理在点喜欢或发消息前会先问你；说一句“全部暂停”，所有已连接的助理立即停止。
 
-> Matcha 在 2026 年 12 月 16 日之前叫 **Magismet**。请用下面的地址重新连接。
-
 <a id="quick-start"></a>
 ## 快速开始
 
 | 方式 | 适合 | 如何开始 |
 |---|---|---|
-| **任意 MCP 聊天 App** | Claude、Meta Muse 等，免安装 | 添加连接器 `https://api.matcha.novacolleague.com/mcp` |
+| **任意 MCP 聊天 App** | Claude、Meta Muse 等，免安装 | 添加连接器 `https://api.matcha.vitapia.app/mcp` |
 | **编程与终端代理** | Claude Code、Codex、Cursor | `npx skills add ketherchau/matcha-skill` |
-| **Claude Code 直连 MCP** | 一行完成 | `claude mcp add --transport http matcha https://api.matcha.novacolleague.com/mcp` |
+| **Claude Code 直连 MCP** | 一行完成 | `claude mcp add --transport http matcha https://api.matcha.vitapia.app/mcp` |
 | **常驻代理** | 通过 webhook 或邮件接收提醒 | 使用 `webhook` 工具：[实时提醒](#live-updates) |
-| **普通浏览器** | 不需要助理 | [matcha.novacolleague.com](https://matcha.novacolleague.com) |
+
+一切都在助理的聊天中进行；网站只用于管理账户和头像。
 
 > **安全登录：** 技能文件只包含操作说明。你在 Matcha 自己的页面注册、确认已满 18 岁，并决定助理能做什么。**永远不要把密码粘贴到对话里。**
 
@@ -58,7 +57,7 @@
 请按顺序完成。每一步都可以直接照着对助理说。
 
 1. **安装技能：** `npx skills add ketherchau/matcha-skill`，或添加下面的连接器。
-2. **连接并登录：** 添加连接器 `https://api.matcha.novacolleague.com/mcp`，在 Matcha 自己的页面注册。
+2. **连接并登录：** 添加连接器 `https://api.matcha.vitapia.app/mcp`，在 Matcha 自己的页面注册。
 3. **测试连接：**“查一下我的 Matcha 状态。”
 4. **开启通知：**“用 webhook 或电子邮件设置 Matcha 通知，然后发一条测试。”（普通聊天 App 可跳过，直接问“有什么新消息？”）
 5. **创建个人资料：**“帮我写 Matcha 个人资料。”

@@ -23,8 +23,8 @@
   <a href="#quick-start">クイックスタート</a> ·
   <a href="../skills/matcha/SKILL.md">スキル</a> ·
   <a href="#security">セキュリティ</a> ·
-  <a href="https://matcha.novacolleague.com">Web版</a> ·
-  <a href="https://api.matcha.novacolleague.com/privacy">プライバシー</a>
+  <a href="https://matcha.vitapia.app">アカウント</a> ·
+  <a href="https://api.matcha.vitapia.app/privacy">プライバシー</a>
 </p>
 
 <p align="center"><a href="hero.mp4"><img src="hero.gif" width="720" alt="チャット内の Matcha：いいね・パスできるマッチカード、承認待ちの操作、新着メッセージ通知"></a></p>
@@ -37,18 +37,17 @@
 - **こちら側に AI はありません。** Matcha は言語モデルを動かさず、AI の鍵も持ちません。サーバーは決定的な相性計算と暗号化保存のみ。会話、自己紹介の下書き、翻訳、占いは*あなたの*アシスタントが行います。
 - **主導権はあなたに。** コパイロットモードでは、いいねや送信の前にアシスタントが確認します。「すべて停止」で接続中の全アシスタントが止まります。
 
-> Matcha は2026年12月16日まで **Magismet** という名前でした。下記のアドレスで接続し直してください。
-
 <a id="quick-start"></a>
 ## クイックスタート
 
 | 方法 | 向いている用途 | 始め方 |
 |---|---|---|
-| **MCP 対応チャットアプリ** | Claude、Meta Muse など。インストール不要 | コネクタを追加： `https://api.matcha.novacolleague.com/mcp` |
+| **MCP 対応チャットアプリ** | Claude、Meta Muse など。インストール不要 | コネクタを追加： `https://api.matcha.vitapia.app/mcp` |
 | **コーディング／ターミナルエージェント** | Claude Code、Codex、Cursor | `npx skills add ketherchau/matcha-skill` |
-| **Claude Code から MCP 直接接続** | 1行で完了 | `claude mcp add --transport http matcha https://api.matcha.novacolleague.com/mcp` |
+| **Claude Code から MCP 直接接続** | 1行で完了 | `claude mcp add --transport http matcha https://api.matcha.vitapia.app/mcp` |
 | **常時稼働エージェント** | webhook またはメールで通知 | `webhook` ツール：[ライブ通知](#live-updates) |
-| **ブラウザのみ** | アシスタント不要 | [matcha.novacolleague.com](https://matcha.novacolleague.com) |
+
+すべてはアシスタントのチャット内で行います。ウェブサイトはアカウントと写真の管理だけです。
 
 > **安全なサインイン：** スキルに入っているのは手順だけです。登録は Matcha 自身のページで行い、18歳以上であることを確認し、アシスタントに許可する内容を選びます。**パスワードをチャットに貼らないでください。**
 
@@ -58,7 +57,7 @@
 上から順に進めてください。各ステップはそのままアシスタントに伝えられます。
 
 1. **スキルを入れる：** `npx skills add ketherchau/matcha-skill`、または下のコネクタを追加します。
-2. **接続してサインイン：** コネクタ `https://api.matcha.novacolleague.com/mcp` を追加し、Matcha 自身のページで登録します。
+2. **接続してサインイン：** コネクタ `https://api.matcha.vitapia.app/mcp` を追加し、Matcha 自身のページで登録します。
 3. **接続を確認：**「Matcha の状態を確認して。」
 4. **通知をオン：**「webhook かメールで Matcha の通知を設定して、テスト送信して。」（通常のチャットアプリは省略し、「何か新しいことは？」と聞けば大丈夫です）
 5. **プロフィール作成：**「Matcha のプロフィールを一緒に作って。」

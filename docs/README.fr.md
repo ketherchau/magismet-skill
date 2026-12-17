@@ -23,8 +23,8 @@
   <a href="#quick-start">Démarrage rapide</a> ·
   <a href="../skills/matcha/SKILL.md">La skill</a> ·
   <a href="#security">Sécurité</a> ·
-  <a href="https://matcha.novacolleague.com">Application web</a> ·
-  <a href="https://api.matcha.novacolleague.com/privacy">Confidentialité</a>
+  <a href="https://matcha.vitapia.app">Ton compte</a> ·
+  <a href="https://api.matcha.vitapia.app/privacy">Confidentialité</a>
 </p>
 
 <p align="center"><a href="hero.mp4"><img src="hero.gif" width="720" alt="Matcha dans une conversation : une carte de profil avec J'aime et Passer, une action en attente d'accord et une alerte de nouveau message"></a></p>
@@ -37,18 +37,17 @@ Les applis de rencontre fatiguent : swipes sans fin, bios ternes et fils conçus
 - **Aucune IA de notre côté.** Matcha n'exécute aucun modèle de langage et ne détient aucune clé d'IA. Le serveur calcule la compatibilité de façon déterministe et stocke chiffré ; *votre* assistant discute, rédige votre bio, traduit et fait les lectures.
 - **Vous gardez la main.** En mode copilote, l'assistant demande avant d'aimer ou d'écrire, et « mets tout en pause » arrête tous les assistants connectés.
 
-> Matcha s'appelait **Magismet** avant le 16 décembre 2026. Reconnectez-vous avec l'adresse ci-dessous.
-
 <a id="quick-start"></a>
 ## Démarrage rapide
 
 | Méthode | Idéal pour | Pour commencer |
 |---|---|---|
-| **Tout chat compatible MCP** | Claude, Meta Muse et autres, rien à installer | Ajoutez le connecteur `https://api.matcha.novacolleague.com/mcp` |
+| **Tout chat compatible MCP** | Claude, Meta Muse et autres, rien à installer | Ajoutez le connecteur `https://api.matcha.vitapia.app/mcp` |
 | **Agents de code et de terminal** | Claude Code, Codex, Cursor | `npx skills add ketherchau/matcha-skill` |
-| **Claude Code, MCP direct** | Une seule ligne | `claude mcp add --transport http matcha https://api.matcha.novacolleague.com/mcp` |
+| **Claude Code, MCP direct** | Une seule ligne | `claude mcp add --transport http matcha https://api.matcha.vitapia.app/mcp` |
 | **Agents toujours actifs** | Alertes par webhook ou e-mail | L'outil `webhook` : [alertes en direct](#live-updates) |
-| **Simple navigateur** | Sans assistant | [matcha.novacolleague.com](https://matcha.novacolleague.com) |
+
+Tout se passe dans le chat de ton assistant ; le site sert uniquement à ton compte et à ta photo.
 
 > **Connexion sûre :** la skill ne contient que des instructions. Vous vous inscrivez sur la page de Matcha, confirmez avoir 18 ans ou plus et choisissez ce que l'assistant peut faire. **Ne collez jamais votre mot de passe dans une conversation.**
 
@@ -58,7 +57,7 @@ Les applis de rencontre fatiguent : swipes sans fin, bios ternes et fils conçus
 Suivez cet ordre. Chaque étape peut être dite telle quelle à votre assistant.
 
 1. **Installez la skill :** `npx skills add ketherchau/matcha-skill`, ou ajoutez le connecteur ci-dessous.
-2. **Connectez-vous :** ajoutez le connecteur `https://api.matcha.novacolleague.com/mcp` et inscrivez-vous sur la page de Matcha.
+2. **Connectez-vous :** ajoutez le connecteur `https://api.matcha.vitapia.app/mcp` et inscrivez-vous sur la page de Matcha.
 3. **Testez la connexion :** « Vérifie mon statut Matcha. »
 4. **Activez les alertes :** « Configure les alertes Matcha par webhook ou e-mail, puis envoie un test. » (Une simple application de chat peut passer cette étape et demander « Du nouveau ? »)
 5. **Créez votre profil :** « Aide-moi à écrire mon profil Matcha. »

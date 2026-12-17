@@ -23,8 +23,8 @@
   <a href="#quick-start">빠른 시작</a> ·
   <a href="../skills/matcha/SKILL.md">스킬</a> ·
   <a href="#security">보안</a> ·
-  <a href="https://matcha.novacolleague.com">웹 앱</a> ·
-  <a href="https://api.matcha.novacolleague.com/privacy">개인정보</a>
+  <a href="https://matcha.vitapia.app">내 계정</a> ·
+  <a href="https://api.matcha.vitapia.app/privacy">개인정보</a>
 </p>
 
 <p align="center"><a href="hero.mp4"><img src="hero.gif" width="720" alt="채팅 속 Matcha: 좋아요·넘기기 매칭 카드, 승인을 기다리는 작업, 새 메시지 알림"></a></p>
@@ -37,18 +37,17 @@
 - **저희 쪽에는 AI가 없습니다.** Matcha는 언어 모델을 돌리지 않고 AI 키도 없습니다. 서버는 규칙 기반 궁합 계산과 암호화 저장만 하고, 대화·소개 초안·번역·운세는 *당신의* 어시스턴트가 합니다.
 - **결정권은 당신에게.** 코파일럿 모드에서는 좋아요나 메시지 전에 먼저 묻고, "전부 멈춰"라고 하면 연결된 모든 어시스턴트가 멈춥니다.
 
-> Matcha는 2026년 12월 16일 전까지 **Magismet**이었습니다. 아래 주소로 다시 연결해 주세요.
-
 <a id="quick-start"></a>
 ## 빠른 시작
 
 | 방식 | 이런 경우 | 시작하기 |
 |---|---|---|
-| **MCP 채팅 앱** | Claude, Meta Muse 등, 설치 불필요 | 커넥터 추가: `https://api.matcha.novacolleague.com/mcp` |
+| **MCP 채팅 앱** | Claude, Meta Muse 등, 설치 불필요 | 커넥터 추가: `https://api.matcha.vitapia.app/mcp` |
 | **코딩·터미널 에이전트** | Claude Code, Codex, Cursor | `npx skills add ketherchau/matcha-skill` |
-| **Claude Code에서 MCP 직접 연결** | 한 줄 설정 | `claude mcp add --transport http matcha https://api.matcha.novacolleague.com/mcp` |
+| **Claude Code에서 MCP 직접 연결** | 한 줄 설정 | `claude mcp add --transport http matcha https://api.matcha.vitapia.app/mcp` |
 | **상시 실행 에이전트** | webhook 또는 이메일 알림 | `webhook` 도구: [실시간 알림](#live-updates) |
-| **일반 브라우저** | 어시스턴트 없이 | [matcha.novacolleague.com](https://matcha.novacolleague.com) |
+
+모든 것은 어시스턴트 채팅에서 이루어집니다. 웹사이트는 계정과 사진 관리용입니다.
 
 > **안전한 로그인:** 스킬에는 사용 설명만 있습니다. Matcha 자체 페이지에서 가입하고, 18세 이상임을 확인한 뒤, 어시스턴트에게 허용할 일을 고릅니다. **비밀번호를 채팅에 붙여 넣지 마세요.**
 
@@ -58,7 +57,7 @@
 순서대로 진행하세요. 각 단계는 그대로 어시스턴트에게 말하면 됩니다.
 
 1. **스킬 설치:** `npx skills add ketherchau/matcha-skill` 또는 아래 커넥터를 추가합니다.
-2. **연결 후 로그인:** 커넥터 `https://api.matcha.novacolleague.com/mcp`를 추가하고 Matcha 자체 페이지에서 가입합니다.
+2. **연결 후 로그인:** 커넥터 `https://api.matcha.vitapia.app/mcp`를 추가하고 Matcha 자체 페이지에서 가입합니다.
 3. **연결 확인:** "내 Matcha 상태를 확인해 줘."
 4. **알림 켜기:** "webhook이나 이메일로 Matcha 알림을 설정하고 테스트를 보내 줘." (일반 채팅 앱은 건너뛰고 "새 소식 있어?"라고 물으면 됩니다)
 5. **프로필 만들기:** "Matcha 프로필 작성을 도와줘."

@@ -7,8 +7,6 @@ metadata:
 
 # Matcha
 
-Matcha was called Magismet before 16 December 2026, and its data was cleared that day, so earlier accounts no longer exist. If the old `magismet-api.azurewebsites.net` connector is still added, remove it and add the address below.
-
 If `get_status` shows no profile but the user says they had one, do not silently recreate it: tell them, check they signed in with the same email, and recreate only with their explicit yes, reusing what they confirm.
 
 The tool list grows. If a tool named here is missing, or one you do not know appears, fetch the latest version of this skill and read the tool's schema before calling it (and add it to your host's allowlist if it has one).
@@ -17,7 +15,7 @@ Matcha is a dating app for adults. Everything happens through the Matcha MCP too
 
 ## Connect (once)
 
-Add the connector `https://api.matcha.novacolleague.com/mcp` in your app's connector or MCP settings (Claude Code: `claude mcp add --transport http matcha <that address>`). The user signs up or signs in on the page that opens, confirms they are 18+, and picks how much you may do. Never ask them for their password in chat. On iPhone or iPad, open the connect link in Safari, not the assistant's built-in browser: the built-in one can drop the passkey and Continue step. Finish it in one go, because reconnecting replaces the old connection. Afterwards prove it with one harmless read (`get_status`) before changing anything, and check the tool list you were given: some hosts hide a tool or two (`decide_action` is meant for the app only).
+Add the connector `https://api.matcha.vitapia.app/mcp` in your app's connector or MCP settings (Claude Code: `claude mcp add --transport http matcha <that address>`). The user signs up or signs in on the page that opens, confirms they are 18+, and picks how much you may do. Never ask them for their password in chat. On iPhone or iPad, open the connect link in Safari, not the assistant's built-in browser: the built-in one can drop the passkey and Continue step. Finish it in one go, because reconnecting replaces the old connection. Afterwards prove it with one harmless read (`get_status`) before changing anything, and check the tool list you were given: some hosts hide a tool or two (`decide_action` is meant for the app only).
 
 ## Make it an app (once, right after connecting)
 

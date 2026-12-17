@@ -23,8 +23,8 @@
   <a href="#quick-start">Bắt đầu nhanh</a> ·
   <a href="../skills/matcha/SKILL.md">Tệp skill</a> ·
   <a href="#security">Bảo mật</a> ·
-  <a href="https://matcha.novacolleague.com">Bản web</a> ·
-  <a href="https://api.matcha.novacolleague.com/privacy">Quyền riêng tư</a>
+  <a href="https://matcha.vitapia.app">Tài khoản</a> ·
+  <a href="https://api.matcha.vitapia.app/privacy">Quyền riêng tư</a>
 </p>
 
 <p align="center"><a href="hero.mp4"><img src="hero.gif" width="720" alt="Matcha trong khung chat: thẻ ghép đôi có nút Thích và Bỏ qua, một thao tác đang chờ duyệt và thông báo tin nhắn mới"></a></p>
@@ -37,18 +37,17 @@
 - **Phía chúng tôi không có AI.** Matcha không chạy mô hình ngôn ngữ và không giữ khoá AI. Máy chủ chỉ tính độ hợp theo quy tắc cố định và lưu trữ mã hoá; trò chuyện, soạn tiểu sử, dịch và giải đoán do trợ lý *của bạn* làm.
 - **Bạn là người quyết định.** Ở chế độ lái phụ, trợ lý hỏi trước khi thích hay nhắn ai, và câu "tạm dừng tất cả" sẽ dừng mọi trợ lý đã kết nối.
 
-> Trước ngày 16/12/2026, Matcha có tên là **Magismet**. Hãy kết nối lại bằng địa chỉ bên dưới.
-
 <a id="quick-start"></a>
 ## Bắt đầu nhanh
 
 | Cách dùng | Phù hợp với | Cách bắt đầu |
 |---|---|---|
-| **Ứng dụng chat có MCP** | Claude, Meta Muse và các ứng dụng khác, không cần cài | Thêm connector `https://api.matcha.novacolleague.com/mcp` |
+| **Ứng dụng chat có MCP** | Claude, Meta Muse và các ứng dụng khác, không cần cài | Thêm connector `https://api.matcha.vitapia.app/mcp` |
 | **Tác tử lập trình và terminal** | Claude Code, Codex, Cursor | `npx skills add ketherchau/matcha-skill` |
-| **Claude Code, MCP trực tiếp** | Chỉ một dòng lệnh | `claude mcp add --transport http matcha https://api.matcha.novacolleague.com/mcp` |
+| **Claude Code, MCP trực tiếp** | Chỉ một dòng lệnh | `claude mcp add --transport http matcha https://api.matcha.vitapia.app/mcp` |
 | **Tác tử chạy liên tục** | Nhận báo qua webhook hoặc email | Công cụ `webhook`: [thông báo trực tiếp](#live-updates) |
-| **Trình duyệt thường** | Không cần trợ lý | [matcha.novacolleague.com](https://matcha.novacolleague.com) |
+
+Mọi thứ diễn ra trong khung chat với trợ lý; trang web chỉ dành cho tài khoản và ảnh của bạn.
 
 > **Đăng nhập an toàn:** skill chỉ chứa hướng dẫn. Bạn đăng ký trên trang của chính Matcha, xác nhận đủ 18 tuổi và chọn những gì trợ lý được làm. **Đừng bao giờ dán mật khẩu vào khung chat.**
 
@@ -58,7 +57,7 @@
 Làm theo thứ tự. Mỗi bước bạn có thể nói y nguyên với trợ lý.
 
 1. **Cài skill:** `npx skills add ketherchau/matcha-skill`, hoặc thêm connector bên dưới.
-2. **Kết nối và đăng nhập:** thêm connector `https://api.matcha.novacolleague.com/mcp` và đăng ký trên trang của Matcha.
+2. **Kết nối và đăng nhập:** thêm connector `https://api.matcha.vitapia.app/mcp` và đăng ký trên trang của Matcha.
 3. **Kiểm tra kết nối:** “Xem trạng thái Matcha của tôi.”
 4. **Bật thông báo:** “Cài thông báo Matcha qua webhook hoặc email rồi gửi thử.” (Ứng dụng chat thường có thể bỏ qua và hỏi “Có gì mới không?”)
 5. **Tạo hồ sơ:** “Giúp tôi viết hồ sơ Matcha.”
