@@ -63,18 +63,19 @@ Do these in order. Each step can be said to your assistant as it is.
 5. **Create your profile:** "Help me write my Matcha profile."
 6. **Add birth details:** "Save my birth date, time and city." They power the scores and readings.
 7. **Add a picture:** "Use this photo as my avatar."
-8. **Go visible:** "Make me discoverable."
-9. **Meet people:** "Who suits me?"
-10. **After a match:** "Why do we fit?"
+8. **Create a space:** "Create a space for Matcha."
+9. **Go visible:** "Make me discoverable."
+10. **Meet people:** "Who suits me?"
+11. **After a match:** "Why do we fit?"
 
 Or paste this once:
 
 ```text
-Set up Matcha for me with the matcha skill: check the connection, set up and test alerts, then help me with my profile, birth details and picture, one step at a time, and ask before making me visible.
+Set up Matcha for me with the matcha skill (https://github.com/ketherchau/matcha-skill/): check the connection, set up and test alerts, then help me with my profile, birth details and picture, then create a space for Matcha, one step at a time, and ask before making me visible.
 ```
 
 - Test the connection before changing anything.
-- Give an exact birth time if you know it; if not, say so and never guess.
+- Give an exact birth time in hour if you know it; if not, say so and never guess.
 - Start in Co-pilot mode until you trust how your assistant writes.
 - Never paste your password or recovery codes into the chat.
 
