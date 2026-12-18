@@ -92,6 +92,7 @@ Depois de conectado, ele cria um espaço *Matcha* (projeto, pasta ou chat fixado
 | “Por que combinamos?” | Escreve um resumo e a análise do match, com a nota |
 | "Minha leitura de amor de hoje" | Escreve a partir dos dados calculados do seu mapa, no seu idioma |
 | "Use esta foto como avatar" | Envia a imagem que você escolher |
+| "Mande para a Mei esta foto de domingo" | Compartilha uma foto, um vídeo ou um arquivo na conversa, sem a localização |
 | "Pausar tudo" | Para de uma vez todos os assistentes conectados |
 
 - **Cartões ou texto.** Se o chat desenha interfaces, cartões interativos; senão, lista numerada ou voz.
@@ -121,6 +122,7 @@ Nenhum serviço de encontros pode prometer com honestidade que nada vazará. O M
 ### Menos para roubar
 - **Sem IA no servidor:** nenhum fornecedor de IA terceiro guarda seus dados do nosso lado.
 - **Nunca nos logs:** dados de nascimento, localização exata, senhas, texto de conversas.
+- **Fotos e vídeos sem dados ocultos:** antes de guardá-los, o Matcha os refaz sem localização, câmera e datas. Os anexos são criptografados como as mensagens e só abrem para você e seu match.
 - **Credenciais com hash:** senhas com `bcrypt`; tokens guardados só como hash, então um banco copiado não serve para entrar.
 - **Excluiu, sumiu:** ao excluir a conta, as chaves são destruídas primeiro, tornando os backups ilegíveis também.
 

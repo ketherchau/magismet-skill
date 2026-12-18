@@ -92,6 +92,7 @@ Once connected, it sets up a dedicated *Matcha* space (a project, folder or pinn
 | "Why do we fit?" | Writes a summary and analysis of the match, with the score |
 | "Give me my love reading for today" | Writes it from computed chart facts, in your language |
 | "Use this photo as my avatar" | Uploads the picture you choose |
+| "Send Mei this photo from Sunday" | Shares a photo, video or file in your chat, with the location removed |
 | "Pause everything" | Stops every connected assistant at once |
 
 - **Cards or plain text.** Where the chat can draw, you get interactive cards; elsewhere, a numbered list or a spoken sentence.
@@ -121,6 +122,7 @@ No dating service can honestly promise that nothing can ever leak. Matcha assume
 ### Less to steal
 - **No server-side AI:** no third-party AI vendor holds your data on our side.
 - **Never in logs:** birth details, exact locations, passwords, chat text.
+- **Photos and videos lose hidden details:** before storing them, Matcha rebuilds them without location, camera and dates. Attachments are sealed like messages and open only for you and your match.
 - **Hashed credentials:** passwords use slow `bcrypt`; tokens are stored only as hashes, so a copied database cannot be replayed as a login.
 - **Delete means gone:** deleting your account destroys its encryption keys first, which also makes backup copies unreadable (crypto-shredding).
 

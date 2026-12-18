@@ -68,6 +68,7 @@ Once connected, it sets up a dedicated *Matcha* space (a project, folder or pinn
 | "Why do we fit?" | Writes a summary and analysis of the match, with the score |
 | "Give me my love reading for today" | Writes it from computed chart facts, in your language |
 | "Use this photo as my avatar" | Uploads the picture you choose |
+| "Send Mei this photo from Sunday" | Shares a photo, video or file in your chat, with the location removed |
 | "Pause everything" | Stops every connected assistant at once |
 
 - **Cards or plain text.** Where the chat can draw, you get interactive cards; elsewhere, a numbered list or a spoken sentence.
@@ -96,6 +97,7 @@ No dating service can honestly promise that nothing can ever leak. Matcha assume
 ### Less to steal
 - **No server-side AI:** no third-party AI vendor holds your data on our side.
 - **Never in logs:** birth details, exact locations, passwords, chat text.
+- **Photos and videos lose hidden details:** before storing them, Matcha rebuilds them without location, camera and dates. Attachments are sealed like messages and open only for you and your match.
 - **Hashed credentials:** passwords use slow `bcrypt`; tokens are stored only as hashes, so a copied database cannot be replayed as a login.
 - **Delete means gone:** deleting your account destroys its encryption keys first, which also makes backup copies unreadable (crypto-shredding).
 
@@ -199,6 +201,7 @@ T['zh-TW'] = dict(
 | 「我們為什麼合得來？」 | 撰寫配對的摘要與分析，附上分數 |
 | 「給我今天的感情運勢」 | 依照算出的命盤資料，用你的語言撰寫 |
 | 「用這張照片當大頭照」 | 上傳你選的圖片 |
+| 「把星期天這張照片傳給 Mei」 | 在聊天中分享照片、影片或檔案，並移除位置資訊 |
 | 「全部暫停」 | 一次停止所有已連接的助理 |
 
 - **卡片或純文字。** 對話能顯示介面時是互動卡片，否則是編號清單或語音。
@@ -227,6 +230,7 @@ T['zh-TW'] = dict(
 ### 讓可偷的東西更少
 - **伺服器端沒有 AI：** 我們這端沒有第三方 AI 廠商持有你的資料。
 - **不寫入日誌：** 出生資料、精確位置、密碼、對話內容。
+- **照片與影片去除隱藏資料：** 儲存前，Matcha 會重建檔案，移除位置、相機與日期資訊。附件與訊息一樣加密，只有你和配對對象能開啟。
 - **雜湊憑證：** 密碼用慢速 `bcrypt`；權杖只存雜湊值，即使資料庫被複製也無法拿來登入。
 - **刪除就是消失：** 刪除帳號時先銷毀其加密金鑰，備份中的資料也隨之無法讀取。
 
@@ -330,6 +334,7 @@ T['zh-CN'] = dict(
 | “我们为什么合得来？” | 撰写匹配的摘要与分析，附上分数 |
 | “给我今天的感情运势” | 根据计算出的命盘数据，用你的语言撰写 |
 | “用这张照片当头像” | 上传你选的图片 |
+| “把星期天这张照片发给 Mei” | 在聊天中分享照片、视频或文件，并移除位置信息 |
 | “全部暂停” | 一次停止所有已连接的助理 |
 
 - **卡片或纯文字。** 对话能显示界面时是互动卡片，否则是编号列表或语音。
@@ -358,6 +363,7 @@ T['zh-CN'] = dict(
 ### 让可偷的东西更少
 - **服务器端没有 AI：** 我们这端没有第三方 AI 厂商持有你的数据。
 - **不写入日志：** 出生信息、精确位置、密码、聊天内容。
+- **照片和视频去除隐藏信息：** 存储前，Matcha 会重建文件，移除位置、相机和日期信息。附件和消息一样加密，只有你和匹配对象能打开。
 - **凭证只存哈希：** 密码用慢速 `bcrypt`；令牌只存哈希值，即使数据库被复制也无法用来登录。
 - **删除即消失：** 删除账号时先销毁其加密密钥，备份中的数据也随之无法读取。
 
@@ -461,6 +467,7 @@ matcha スキル（https://github.com/{REPO}/）で Matcha を設定して：ま
 | 「私たちはなぜ合うの？」 | スコア付きでマッチのまとめと分析を書く |
 | 「今日の恋愛運を教えて」 | 計算した命式データから、あなたの言語で作成 |
 | 「この写真をアバターにして」 | 選んだ画像をアップロード |
+| 「日曜日のこの写真を Mei に送って」 | 写真・動画・ファイルをチャットで共有（位置情報は削除） |
 | 「すべて停止」 | 接続中の全アシスタントを一度に停止 |
 
 - **カードでもテキストでも。** 描画できるチャットでは操作可能なカード、それ以外では番号付きリストや音声。
@@ -489,6 +496,7 @@ matcha スキル（https://github.com/{REPO}/）で Matcha を設定して：ま
 ### 盗めるものを減らす
 - **サーバー側に AI なし：** こちら側で第三者の AI 事業者がデータを持つことはありません。
 - **ログに残さない：** 出生情報、正確な位置、パスワード、チャット本文。
+- **写真と動画の隠れた情報を削除：** 保存前に Matcha がファイルを作り直し、位置・カメラ・日時の情報を取り除きます。添付はメッセージと同じく暗号化され、開けるのはあなたとマッチ相手だけです。
 - **資格情報はハッシュ化：** パスワードは低速な `bcrypt`、トークンはハッシュのみ保存するため、複製されたデータベースではログインできません。
 - **削除は完全削除：** アカウント削除時はまず暗号鍵を破棄するため、バックアップも読めなくなります。
 
@@ -592,6 +600,7 @@ matcha 스킬(https://github.com/{REPO}/)로 Matcha를 설정해 줘: 먼저 연
 | "우리는 왜 잘 맞아?" | 점수와 함께 매칭 요약과 분석을 작성 |
 | "오늘 연애운 알려줘" | 계산된 명식 정보로 당신의 언어로 작성 |
 | "이 사진을 프로필 사진으로 해줘" | 고른 사진을 업로드 |
+| "일요일에 찍은 이 사진 Mei에게 보내줘" | 사진, 동영상, 파일을 채팅으로 공유 (위치 정보 제거) |
 | "전부 멈춰" | 연결된 모든 어시스턴트를 한 번에 중지 |
 
 - **카드 또는 텍스트.** 화면을 그릴 수 있는 채팅에서는 대화형 카드, 그 외에는 번호 목록이나 음성.
@@ -620,6 +629,7 @@ matcha 스킬(https://github.com/{REPO}/)로 Matcha를 설정해 줘: 먼저 연
 ### 훔칠 것을 줄이기
 - **서버 측 AI 없음:** 저희 쪽에서 제3자 AI 업체가 당신의 데이터를 갖지 않습니다.
 - **로그에 남기지 않음:** 출생 정보, 정확한 위치, 비밀번호, 대화 내용.
+- **사진과 동영상의 숨은 정보 제거:** 저장하기 전에 Matcha가 파일을 다시 만들어 위치, 카메라, 날짜 정보를 지웁니다. 첨부 파일은 메시지처럼 암호화되며 나와 매칭 상대만 열 수 있습니다.
 - **자격 증명은 해시:** 비밀번호는 느린 `bcrypt`, 토큰은 해시만 저장해 복사된 데이터베이스로는 로그인할 수 없습니다.
 - **삭제는 완전 삭제:** 계정을 지우면 암호화 키부터 파기해 백업본도 읽을 수 없게 됩니다.
 
@@ -723,6 +733,7 @@ Una vez conectado, crea un espacio *Matcha* (proyecto, carpeta o chat fijado) co
 | «¿Por qué encajamos?» | Escribe un resumen y análisis del match, con la puntuación |
 | «Dame mi lectura de amor de hoy» | La escribe a partir de datos calculados de tu carta, en tu idioma |
 | «Usa esta foto como avatar» | Sube la imagen que elijas |
+| «Envíale a Mei esta foto del domingo» | Comparte una foto, un vídeo o un archivo en tu chat, sin la ubicación |
 | «Pausa todo» | Detiene a la vez todos los asistentes conectados |
 
 - **Tarjetas o texto.** Si el chat puede dibujar, tarjetas interactivas; si no, lista numerada o voz.
@@ -751,6 +762,7 @@ Ningún servicio de citas puede prometer con honestidad que nada se filtrará. M
 ### Menos que robar
 - **Sin IA en el servidor:** ningún proveedor de IA externo tiene tus datos por nuestra parte.
 - **Nunca en los registros:** datos de nacimiento, ubicaciones exactas, contraseñas, texto de chats.
+- **Fotos y vídeos sin datos ocultos:** antes de guardarlos, Matcha los reconstruye sin ubicación, cámara ni fechas. Los adjuntos se cifran como los mensajes y solo pueden abrirlos tú y tu match.
 - **Credenciales con hash:** contraseñas con `bcrypt`; los tokens se guardan solo como hash, así que una base de datos copiada no sirve para entrar.
 - **Borrar es borrar:** al eliminar tu cuenta se destruyen primero sus claves, lo que vuelve ilegibles también las copias de seguridad.
 
@@ -854,6 +866,7 @@ Une fois connecté, il crée un espace *Matcha* (projet, dossier ou chat épingl
 | « Pourquoi allons-nous bien ensemble ? » | Rédige un résumé et une analyse du match, avec le score |
 | « Ma lecture amoureuse du jour » | La rédige à partir des données calculées de votre thème, dans votre langue |
 | « Utilise cette photo comme avatar » | Envoie l'image de votre choix |
+| « Envoie à Mei cette photo de dimanche » | Partage une photo, une vidéo ou un fichier dans la conversation, sans la localisation |
 | « Mets tout en pause » | Arrête d'un coup tous les assistants connectés |
 
 - **Cartes ou texte.** Si le chat sait afficher des interfaces, des cartes interactives ; sinon une liste numérotée ou la voix.
@@ -882,6 +895,7 @@ Aucun service de rencontre ne peut honnêtement promettre que rien ne fuitera. M
 ### Moins à voler
 - **Aucune IA côté serveur :** aucun fournisseur d'IA tiers ne détient vos données chez nous.
 - **Jamais dans les journaux :** données de naissance, positions exactes, mots de passe, texte des conversations.
+- **Photos et vidéos sans données cachées :** avant de les enregistrer, Matcha les reconstruit sans localisation, appareil ni dates. Les pièces jointes sont chiffrées comme les messages et ne s'ouvrent que pour vous et votre match.
 - **Identifiants hachés :** mots de passe en `bcrypt` ; les jetons ne sont stockés que hachés, une base copiée ne permet donc pas de se connecter.
 - **Supprimer, c'est supprimer :** la suppression du compte détruit d'abord ses clés, ce qui rend aussi les sauvegardes illisibles.
 
@@ -985,6 +999,7 @@ Nach dem Verbinden legt er einen eigenen *Matcha*-Bereich an (Projekt, Ordner od
 | „Warum passen wir zusammen?“ | Schreibt Zusammenfassung und Analyse des Matches samt Wert |
 | „Meine Liebesdeutung für heute“ | schreibt sie aus berechneten Horoskopdaten in deiner Sprache |
 | „Nimm dieses Foto als Avatar“ | lädt das gewählte Bild hoch |
+| „Schick Mei dieses Foto von Sonntag“ | teilt ein Foto, Video oder eine Datei im Chat, ohne Standort |
 | „Alles pausieren“ | stoppt alle verbundenen Assistenten auf einmal |
 
 - **Karten oder Text.** Kann der Chat zeichnen, gibt es interaktive Karten, sonst eine nummerierte Liste oder Sprache.
@@ -1013,6 +1028,7 @@ Kein Dating-Dienst kann ehrlich versprechen, dass nie etwas durchsickert. Matcha
 ### Weniger zu stehlen
 - **Keine KI auf dem Server:** Kein externer KI-Anbieter hält bei uns deine Daten.
 - **Nie in Logs:** Geburtsdaten, genaue Standorte, Passwörter, Chattext.
+- **Fotos und Videos ohne versteckte Daten:** Vor dem Speichern baut Matcha sie neu auf, ohne Standort, Kamera und Datum. Anhänge werden wie Nachrichten verschlüsselt und öffnen sich nur für dich und dein Match.
 - **Gehashte Zugangsdaten:** Passwörter mit `bcrypt`; Tokens werden nur als Hash gespeichert, eine kopierte Datenbank taugt nicht zum Anmelden.
 - **Gelöscht heißt weg:** Beim Löschen des Kontos werden zuerst seine Schlüssel vernichtet, so werden auch Backups unlesbar.
 
@@ -1116,6 +1132,7 @@ Depois de conectado, ele cria um espaço *Matcha* (projeto, pasta ou chat fixado
 | “Por que combinamos?” | Escreve um resumo e a análise do match, com a nota |
 | "Minha leitura de amor de hoje" | Escreve a partir dos dados calculados do seu mapa, no seu idioma |
 | "Use esta foto como avatar" | Envia a imagem que você escolher |
+| "Mande para a Mei esta foto de domingo" | Compartilha uma foto, um vídeo ou um arquivo na conversa, sem a localização |
 | "Pausar tudo" | Para de uma vez todos os assistentes conectados |
 
 - **Cartões ou texto.** Se o chat desenha interfaces, cartões interativos; senão, lista numerada ou voz.
@@ -1144,6 +1161,7 @@ Nenhum serviço de encontros pode prometer com honestidade que nada vazará. O M
 ### Menos para roubar
 - **Sem IA no servidor:** nenhum fornecedor de IA terceiro guarda seus dados do nosso lado.
 - **Nunca nos logs:** dados de nascimento, localização exata, senhas, texto de conversas.
+- **Fotos e vídeos sem dados ocultos:** antes de guardá-los, o Matcha os refaz sem localização, câmera e datas. Os anexos são criptografados como as mensagens e só abrem para você e seu match.
 - **Credenciais com hash:** senhas com `bcrypt`; tokens guardados só como hash, então um banco copiado não serve para entrar.
 - **Excluiu, sumiu:** ao excluir a conta, as chaves são destruídas primeiro, tornando os backups ilegíveis também.
 
@@ -1247,6 +1265,7 @@ Sau khi kết nối, trợ lý tạo một không gian *Matcha* riêng (dự án
 | “Vì sao chúng tôi hợp nhau?” | Viết tóm tắt và phân tích cặp đôi, kèm điểm số |
 | "Xem tình duyên hôm nay cho tôi" | Viết từ dữ liệu lá số đã tính, bằng ngôn ngữ của bạn |
 | "Dùng ảnh này làm ảnh đại diện" | Tải lên ảnh bạn chọn |
+| "Gửi Mei tấm ảnh hôm Chủ nhật này" | Chia sẻ ảnh, video hoặc tệp trong cuộc chat, đã xóa vị trí |
 | "Tạm dừng tất cả" | Dừng cùng lúc mọi trợ lý đã kết nối |
 
 - **Thẻ hoặc chữ.** Khung chat vẽ được thì hiện thẻ tương tác, không thì danh sách đánh số hoặc giọng nói.
@@ -1275,6 +1294,7 @@ Không dịch vụ hẹn hò nào có thể thành thật hứa rằng sẽ khô
 ### Ít thứ để đánh cắp
 - **Máy chủ không dùng AI:** không nhà cung cấp AI bên thứ ba nào giữ dữ liệu của bạn ở phía chúng tôi.
 - **Không ghi vào log:** thông tin sinh, vị trí chính xác, mật khẩu, nội dung chat.
+- **Ảnh và video được xóa dữ liệu ẩn:** trước khi lưu, Matcha tạo lại tệp, bỏ vị trí, thông tin máy ảnh và ngày giờ. Tệp đính kèm được mã hóa như tin nhắn và chỉ bạn cùng người đã ghép đôi mở được.
 - **Thông tin đăng nhập được băm:** mật khẩu dùng `bcrypt`; token chỉ lưu dạng băm, nên bản sao cơ sở dữ liệu không dùng để đăng nhập được.
 - **Xoá là mất hẳn:** khi xoá tài khoản, khoá mã hoá bị huỷ trước, khiến cả bản sao lưu cũng không đọc được.
 

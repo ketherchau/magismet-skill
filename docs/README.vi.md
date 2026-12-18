@@ -92,6 +92,7 @@ Sau khi kết nối, trợ lý tạo một không gian *Matcha* riêng (dự án
 | “Vì sao chúng tôi hợp nhau?” | Viết tóm tắt và phân tích cặp đôi, kèm điểm số |
 | "Xem tình duyên hôm nay cho tôi" | Viết từ dữ liệu lá số đã tính, bằng ngôn ngữ của bạn |
 | "Dùng ảnh này làm ảnh đại diện" | Tải lên ảnh bạn chọn |
+| "Gửi Mei tấm ảnh hôm Chủ nhật này" | Chia sẻ ảnh, video hoặc tệp trong cuộc chat, đã xóa vị trí |
 | "Tạm dừng tất cả" | Dừng cùng lúc mọi trợ lý đã kết nối |
 
 - **Thẻ hoặc chữ.** Khung chat vẽ được thì hiện thẻ tương tác, không thì danh sách đánh số hoặc giọng nói.
@@ -121,6 +122,7 @@ Không dịch vụ hẹn hò nào có thể thành thật hứa rằng sẽ khô
 ### Ít thứ để đánh cắp
 - **Máy chủ không dùng AI:** không nhà cung cấp AI bên thứ ba nào giữ dữ liệu của bạn ở phía chúng tôi.
 - **Không ghi vào log:** thông tin sinh, vị trí chính xác, mật khẩu, nội dung chat.
+- **Ảnh và video được xóa dữ liệu ẩn:** trước khi lưu, Matcha tạo lại tệp, bỏ vị trí, thông tin máy ảnh và ngày giờ. Tệp đính kèm được mã hóa như tin nhắn và chỉ bạn cùng người đã ghép đôi mở được.
 - **Thông tin đăng nhập được băm:** mật khẩu dùng `bcrypt`; token chỉ lưu dạng băm, nên bản sao cơ sở dữ liệu không dùng để đăng nhập được.
 - **Xoá là mất hẳn:** khi xoá tài khoản, khoá mã hoá bị huỷ trước, khiến cả bản sao lưu cũng không đọc được.
 

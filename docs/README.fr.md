@@ -92,6 +92,7 @@ Une fois connecté, il crée un espace *Matcha* (projet, dossier ou chat épingl
 | « Pourquoi allons-nous bien ensemble ? » | Rédige un résumé et une analyse du match, avec le score |
 | « Ma lecture amoureuse du jour » | La rédige à partir des données calculées de votre thème, dans votre langue |
 | « Utilise cette photo comme avatar » | Envoie l'image de votre choix |
+| « Envoie à Mei cette photo de dimanche » | Partage une photo, une vidéo ou un fichier dans la conversation, sans la localisation |
 | « Mets tout en pause » | Arrête d'un coup tous les assistants connectés |
 
 - **Cartes ou texte.** Si le chat sait afficher des interfaces, des cartes interactives ; sinon une liste numérotée ou la voix.
@@ -121,6 +122,7 @@ Aucun service de rencontre ne peut honnêtement promettre que rien ne fuitera. M
 ### Moins à voler
 - **Aucune IA côté serveur :** aucun fournisseur d'IA tiers ne détient vos données chez nous.
 - **Jamais dans les journaux :** données de naissance, positions exactes, mots de passe, texte des conversations.
+- **Photos et vidéos sans données cachées :** avant de les enregistrer, Matcha les reconstruit sans localisation, appareil ni dates. Les pièces jointes sont chiffrées comme les messages et ne s'ouvrent que pour vous et votre match.
 - **Identifiants hachés :** mots de passe en `bcrypt` ; les jetons ne sont stockés que hachés, une base copiée ne permet donc pas de se connecter.
 - **Supprimer, c'est supprimer :** la suppression du compte détruit d'abord ses clés, ce qui rend aussi les sauvegardes illisibles.
 

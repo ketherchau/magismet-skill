@@ -92,6 +92,7 @@ Una vez conectado, crea un espacio *Matcha* (proyecto, carpeta o chat fijado) co
 | «¿Por qué encajamos?» | Escribe un resumen y análisis del match, con la puntuación |
 | «Dame mi lectura de amor de hoy» | La escribe a partir de datos calculados de tu carta, en tu idioma |
 | «Usa esta foto como avatar» | Sube la imagen que elijas |
+| «Envíale a Mei esta foto del domingo» | Comparte una foto, un vídeo o un archivo en tu chat, sin la ubicación |
 | «Pausa todo» | Detiene a la vez todos los asistentes conectados |
 
 - **Tarjetas o texto.** Si el chat puede dibujar, tarjetas interactivas; si no, lista numerada o voz.
@@ -121,6 +122,7 @@ Ningún servicio de citas puede prometer con honestidad que nada se filtrará. M
 ### Menos que robar
 - **Sin IA en el servidor:** ningún proveedor de IA externo tiene tus datos por nuestra parte.
 - **Nunca en los registros:** datos de nacimiento, ubicaciones exactas, contraseñas, texto de chats.
+- **Fotos y vídeos sin datos ocultos:** antes de guardarlos, Matcha los reconstruye sin ubicación, cámara ni fechas. Los adjuntos se cifran como los mensajes y solo pueden abrirlos tú y tu match.
 - **Credenciales con hash:** contraseñas con `bcrypt`; los tokens se guardan solo como hash, así que una base de datos copiada no sirve para entrar.
 - **Borrar es borrar:** al eliminar tu cuenta se destruyen primero sus claves, lo que vuelve ilegibles también las copias de seguridad.
 

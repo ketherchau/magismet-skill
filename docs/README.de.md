@@ -92,6 +92,7 @@ Nach dem Verbinden legt er einen eigenen *Matcha*-Bereich an (Projekt, Ordner od
 | „Warum passen wir zusammen?“ | Schreibt Zusammenfassung und Analyse des Matches samt Wert |
 | „Meine Liebesdeutung für heute“ | schreibt sie aus berechneten Horoskopdaten in deiner Sprache |
 | „Nimm dieses Foto als Avatar“ | lädt das gewählte Bild hoch |
+| „Schick Mei dieses Foto von Sonntag“ | teilt ein Foto, Video oder eine Datei im Chat, ohne Standort |
 | „Alles pausieren“ | stoppt alle verbundenen Assistenten auf einmal |
 
 - **Karten oder Text.** Kann der Chat zeichnen, gibt es interaktive Karten, sonst eine nummerierte Liste oder Sprache.
@@ -121,6 +122,7 @@ Kein Dating-Dienst kann ehrlich versprechen, dass nie etwas durchsickert. Matcha
 ### Weniger zu stehlen
 - **Keine KI auf dem Server:** Kein externer KI-Anbieter hält bei uns deine Daten.
 - **Nie in Logs:** Geburtsdaten, genaue Standorte, Passwörter, Chattext.
+- **Fotos und Videos ohne versteckte Daten:** Vor dem Speichern baut Matcha sie neu auf, ohne Standort, Kamera und Datum. Anhänge werden wie Nachrichten verschlüsselt und öffnen sich nur für dich und dein Match.
 - **Gehashte Zugangsdaten:** Passwörter mit `bcrypt`; Tokens werden nur als Hash gespeichert, eine kopierte Datenbank taugt nicht zum Anmelden.
 - **Gelöscht heißt weg:** Beim Löschen des Kontos werden zuerst seine Schlüssel vernichtet, so werden auch Backups unlesbar.
 
