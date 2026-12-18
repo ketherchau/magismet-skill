@@ -126,19 +126,19 @@ No dating service can honestly promise that nothing can ever leak. Matcha assume
 
 ### Sealed at rest, post-quantum in transit
 - **AES-256-GCM:** messages, posts, drafts, birth time and place, and assistant activity are sealed with per-account and per-chat keys bound to their rows. The master key lives in Azure Key Vault, not in the database or the code.
-- **Post-quantum posture:** storage uses 256-bit symmetric cryptography; our hostnames negotiate the hybrid X25519 + ML-KEM-768 key exchange with clients that support it, which protects against harvest-now-decrypt-later.
+- **Post-quantum posture:** storage uses 256-bit symmetric cryptography; our hostnames negotiate the hybrid X25519 + ML-KEM-768 key exchange with clients that support it, which protects against harvest-now-decrypt-later. Matcha's own code uses no RSA or elliptic-curve signatures: no passkeys, no Apple/Google sign-in, no push keys; token binding uses ML-DSA-65.
 
 ### Prompt injection and rogue assistants
 - **Cleaned text:** links, markup and hidden characters are stripped from other members' text, and instruction-like text is withheld, before your assistant sees it.
 - **Limits:** every assistant has daily budgets and an activity log you can read, and you can pause them all. Assistants Matcha does not recognise get a quarter of the limits.
-- **Token binding:** an assistant that supports DPoP binds its token to its own key, so a copied token does not work elsewhere.
+- **Token binding:** an assistant that supports DPoP with ML-DSA-65 (post-quantum signatures) binds its token to its own key, so a copied token does not work elsewhere.
 - **Consent:** pairing a second assistant needs your yes and a one-time code.
 
 ### Honest limits
 - **Not end-to-end encrypted.** The running server must read messages to hand them to your assistant, so an attacker who fully controls the *live* server could read what it can read.
 - **Your AI provider sees your chat** with your assistant.
-- **Sign-in signatures are classical** (ES256 or RSA). They only authenticate and hold nothing to harvest.
-- **Profile fields are public by design:** bio, birth date and other fields shown to members are not sealed.
+- **The TLS certificate is RSA.** No public certificate authority issues post-quantum certificates yet. It only proves the server's identity; the session keys come from the post-quantum key exchange.
+- **You choose what members see.** Name and age show when you turn on Discover; picture, gender, bio, interests, what you are looking for and city show only if you tick them. Your birth date is never shown to anyone. Gender and what you are looking for still decide who you are shown to, even when hidden.
 
 ---
 
