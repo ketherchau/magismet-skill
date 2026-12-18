@@ -125,7 +125,7 @@ Không dịch vụ hẹn hò nào có thể thành thật hứa rằng sẽ khô
 - **Xoá là mất hẳn:** khi xoá tài khoản, khoá mã hoá bị huỷ trước, khiến cả bản sao lưu cũng không đọc được.
 
 ### Mã hoá khi lưu, hậu lượng tử khi truyền
-- **AES-256-GCM:** tin nhắn, bài đăng, bản nháp, giờ và nơi sinh cùng hoạt động của trợ lý được niêm phong bằng khoá riêng cho từng tài khoản và từng cuộc trò chuyện, gắn với từng dòng dữ liệu. Khoá chính nằm trong Azure Key Vault, không nằm trong cơ sở dữ liệu hay mã nguồn.
+- **AES-256-GCM:** tin nhắn, bài đăng, bản nháp, giờ và nơi sinh cùng hoạt động của trợ lý được niêm phong bằng khoá riêng cho từng tài khoản và từng cuộc trò chuyện, gắn với từng dòng dữ liệu. Khoá chính nằm trong Google Cloud Secret Manager, không nằm trong cơ sở dữ liệu hay mã nguồn.
 - **Sẵn sàng hậu lượng tử:** lưu trữ dùng mã hoá đối xứng 256 bit; các tên miền của chúng tôi thương lượng trao đổi khoá lai X25519 + ML-KEM-768 với máy khách hỗ trợ, chống lại kiểu “thu thập bây giờ, giải mã sau”. Mã nguồn của Matcha không dùng chữ ký RSA hay đường cong elliptic: không passkey, không đăng nhập Apple/Google, không khoá thông báo đẩy; liên kết token dùng ML-DSA-65.
 
 ### Trò chuyện riêng tư: mã hoá đầu cuối

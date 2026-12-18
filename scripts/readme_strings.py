@@ -100,7 +100,7 @@ No dating service can honestly promise that nothing can ever leak. Matcha assume
 - **Delete means gone:** deleting your account destroys its encryption keys first, which also makes backup copies unreadable (crypto-shredding).
 
 ### Sealed at rest, post-quantum in transit
-- **AES-256-GCM:** messages, posts, drafts, birth time and place, and assistant activity are sealed with per-account and per-chat keys bound to their rows. The master key lives in Azure Key Vault, not in the database or the code.
+- **AES-256-GCM:** messages, posts, drafts, birth time and place, and assistant activity are sealed with per-account and per-chat keys bound to their rows. The master key lives in Google Cloud Secret Manager, not in the database or the code.
 - **Post-quantum posture:** storage uses 256-bit symmetric cryptography; our hostnames negotiate the hybrid X25519 + ML-KEM-768 key exchange with clients that support it, which protects against harvest-now-decrypt-later. Matcha's own code uses no RSA or elliptic-curve signatures: no passkeys, no Apple/Google sign-in, no push keys; token binding uses ML-DSA-65.
 
 ### Private chat: end-to-end encrypted
@@ -231,7 +231,7 @@ T['zh-TW'] = dict(
 - **刪除就是消失：** 刪除帳號時先銷毀其加密金鑰，備份中的資料也隨之無法讀取。
 
 ### 儲存加密，傳輸抗量子
-- **AES-256-GCM：** 訊息、貼文、草稿、出生時間地點和助理活動，以每個帳號、每段對話各自的金鑰加密並綁定資料列。主金鑰存在 Azure Key Vault，不在資料庫或程式碼裡。
+- **AES-256-GCM：** 訊息、貼文、草稿、出生時間地點和助理活動，以每個帳號、每段對話各自的金鑰加密並綁定資料列。主金鑰存在 Google Cloud Secret Manager，不在資料庫或程式碼裡。
 - **後量子防護：** 儲存使用 256 位元對稱加密；我們的網域會與支援的用戶端協商 X25519 + ML-KEM-768 混合金鑰交換，防範「先擷取、日後解密」。Matcha 自己的程式碼不使用 RSA 或橢圓曲線簽章：沒有通行密鑰、沒有 Apple／Google 登入、沒有推播金鑰；權杖綁定使用 ML-DSA-65。
 
 ### 私密聊天：端對端加密
@@ -362,7 +362,7 @@ T['zh-CN'] = dict(
 - **删除即消失：** 删除账号时先销毁其加密密钥，备份中的数据也随之无法读取。
 
 ### 存储加密，传输抗量子
-- **AES-256-GCM：** 消息、帖子、草稿、出生时间地点和助理活动，用每个账号、每段对话各自的密钥加密并绑定数据行。主密钥存放在 Azure Key Vault，不在数据库或代码里。
+- **AES-256-GCM：** 消息、帖子、草稿、出生时间地点和助理活动，用每个账号、每段对话各自的密钥加密并绑定数据行。主密钥存放在 Google Cloud Secret Manager，不在数据库或代码里。
 - **后量子防护：** 存储使用 256 位对称加密；我们的域名会与支持的客户端协商 X25519 + ML-KEM-768 混合密钥交换，防范“先截获、日后解密”。Matcha 自己的代码不使用 RSA 或椭圆曲线签名：没有通行密钥、没有 Apple／Google 登录、没有推送密钥；令牌绑定使用 ML-DSA-65。
 
 ### 私密聊天：端到端加密
@@ -493,7 +493,7 @@ matcha スキル（https://github.com/{REPO}/）で Matcha を設定して：ま
 - **削除は完全削除：** アカウント削除時はまず暗号鍵を破棄するため、バックアップも読めなくなります。
 
 ### 保存は暗号化、通信は耐量子
-- **AES-256-GCM：** メッセージ、投稿、下書き、出生時刻と場所、アシスタントの活動は、アカウントごと・チャットごとの鍵で暗号化され、行に結び付けられます。マスター鍵はデータベースやコードではなく Azure Key Vault にあります。
+- **AES-256-GCM：** メッセージ、投稿、下書き、出生時刻と場所、アシスタントの活動は、アカウントごと・チャットごとの鍵で暗号化され、行に結び付けられます。マスター鍵はデータベースやコードではなく Google Cloud Secret Manager にあります。
 - **耐量子の備え：** 保存には 256 ビットの共通鍵暗号を使い、私たちのドメインは対応クライアントと X25519 + ML-KEM-768 のハイブリッド鍵交換を行うため、「今収集して後で解読」に備えられます。Matcha 自身のコードは RSA や楕円曲線署名を使いません。パスキーも Apple／Google サインインもプッシュ用の鍵もなく、トークン結び付けには ML-DSA-65 を使います。
 
 ### プライベートチャット：エンドツーエンド暗号化
@@ -624,7 +624,7 @@ matcha 스킬(https://github.com/{REPO}/)로 Matcha를 설정해 줘: 먼저 연
 - **삭제는 완전 삭제:** 계정을 지우면 암호화 키부터 파기해 백업본도 읽을 수 없게 됩니다.
 
 ### 저장 시 암호화, 전송은 양자 내성
-- **AES-256-GCM:** 메시지, 게시물, 초안, 출생 시각과 장소, 어시스턴트 활동은 계정별·대화별 키로 암호화되어 각 행에 묶입니다. 마스터 키는 데이터베이스나 코드가 아니라 Azure Key Vault에 있습니다.
+- **AES-256-GCM:** 메시지, 게시물, 초안, 출생 시각과 장소, 어시스턴트 활동은 계정별·대화별 키로 암호화되어 각 행에 묶입니다. 마스터 키는 데이터베이스나 코드가 아니라 Google Cloud Secret Manager에 있습니다.
 - **양자 내성 대비:** 저장에는 256비트 대칭 암호를 쓰고, 저희 도메인은 지원하는 클라이언트와 X25519 + ML-KEM-768 하이브리드 키 교환을 협상해 '지금 수집, 나중에 해독'에 대비합니다. Matcha 자체 코드는 RSA나 타원곡선 서명을 쓰지 않습니다. 패스키도, Apple/Google 로그인도, 푸시 키도 없으며 토큰 바인딩에는 ML-DSA-65를 씁니다.
 
 ### 비밀 채팅: 종단간 암호화
@@ -755,7 +755,7 @@ Ningún servicio de citas puede prometer con honestidad que nada se filtrará. M
 - **Borrar es borrar:** al eliminar tu cuenta se destruyen primero sus claves, lo que vuelve ilegibles también las copias de seguridad.
 
 ### Cifrado en reposo, poscuántico en tránsito
-- **AES-256-GCM:** mensajes, publicaciones, borradores, hora y lugar de nacimiento y la actividad del asistente se cifran con claves por cuenta y por chat ligadas a sus filas. La clave maestra vive en Azure Key Vault, no en la base de datos ni en el código.
+- **AES-256-GCM:** mensajes, publicaciones, borradores, hora y lugar de nacimiento y la actividad del asistente se cifran con claves por cuenta y por chat ligadas a sus filas. La clave maestra vive en Google Cloud Secret Manager, no en la base de datos ni en el código.
 - **Postura poscuántica:** el almacenamiento usa criptografía simétrica de 256 bits; nuestros dominios negocian el intercambio híbrido X25519 + ML-KEM-768 con los clientes que lo admiten, lo que protege frente a «recoger ahora, descifrar después». El código de Matcha no usa firmas RSA ni de curva elíptica: sin passkeys, sin inicio de sesión con Apple o Google, sin claves de notificaciones push; el vínculo de tokens usa ML-DSA-65.
 
 ### Chat privado: cifrado de extremo a extremo
@@ -886,7 +886,7 @@ Aucun service de rencontre ne peut honnêtement promettre que rien ne fuitera. M
 - **Supprimer, c'est supprimer :** la suppression du compte détruit d'abord ses clés, ce qui rend aussi les sauvegardes illisibles.
 
 ### Chiffré au repos, post-quantique en transit
-- **AES-256-GCM :** messages, publications, brouillons, heure et lieu de naissance et activité de l'assistant sont scellés avec des clés par compte et par conversation, liées à leurs lignes. La clé maîtresse est dans Azure Key Vault, pas dans la base de données ni dans le code.
+- **AES-256-GCM :** messages, publications, brouillons, heure et lieu de naissance et activité de l'assistant sont scellés avec des clés par compte et par conversation, liées à leurs lignes. La clé maîtresse est dans Google Cloud Secret Manager, pas dans la base de données ni dans le code.
 - **Posture post-quantique :** le stockage utilise une cryptographie symétrique de 256 bits ; nos domaines négocient l'échange de clés hybride X25519 + ML-KEM-768 avec les clients compatibles, ce qui protège contre « collecter maintenant, déchiffrer plus tard ». Le code de Matcha n'utilise aucune signature RSA ni à courbe elliptique : pas de passkeys, pas de connexion Apple ou Google, pas de clés de notification push ; la liaison des jetons utilise ML-DSA-65.
 
 ### Chat privé : chiffré de bout en bout
@@ -1017,7 +1017,7 @@ Kein Dating-Dienst kann ehrlich versprechen, dass nie etwas durchsickert. Matcha
 - **Gelöscht heißt weg:** Beim Löschen des Kontos werden zuerst seine Schlüssel vernichtet, so werden auch Backups unlesbar.
 
 ### Verschlüsselt gespeichert, post-quantensicher übertragen
-- **AES-256-GCM:** Nachrichten, Beiträge, Entwürfe, Geburtszeit und -ort sowie Assistentenaktivität werden mit Schlüsseln pro Konto und pro Chat versiegelt und an ihre Zeilen gebunden. Der Hauptschlüssel liegt in Azure Key Vault, nicht in der Datenbank oder im Code.
+- **AES-256-GCM:** Nachrichten, Beiträge, Entwürfe, Geburtszeit und -ort sowie Assistentenaktivität werden mit Schlüsseln pro Konto und pro Chat versiegelt und an ihre Zeilen gebunden. Der Hauptschlüssel liegt in Google Cloud Secret Manager, nicht in der Datenbank oder im Code.
 - **Post-Quanten-Schutz:** Die Speicherung nutzt 256-Bit-Symmetrie; unsere Domains handeln mit unterstützten Clients den hybriden Schlüsselaustausch X25519 + ML-KEM-768 aus, was vor „jetzt mitschneiden, später entschlüsseln“ schützt. Matchas eigener Code nutzt keine RSA- oder Elliptische-Kurven-Signaturen: keine Passkeys, keine Anmeldung mit Apple oder Google, keine Push-Schlüssel; die Token-Bindung nutzt ML-DSA-65.
 
 ### Privater Chat: Ende-zu-Ende-verschlüsselt
@@ -1148,7 +1148,7 @@ Nenhum serviço de encontros pode prometer com honestidade que nada vazará. O M
 - **Excluiu, sumiu:** ao excluir a conta, as chaves são destruídas primeiro, tornando os backups ilegíveis também.
 
 ### Cifrado em repouso, pós-quântico em trânsito
-- **AES-256-GCM:** mensagens, publicações, rascunhos, hora e local de nascimento e a atividade do assistente são cifrados com chaves por conta e por conversa, ligadas às suas linhas. A chave mestra fica no Azure Key Vault, não no banco de dados nem no código.
+- **AES-256-GCM:** mensagens, publicações, rascunhos, hora e local de nascimento e a atividade do assistente são cifrados com chaves por conta e por conversa, ligadas às suas linhas. A chave mestra fica no Google Cloud Secret Manager, não no banco de dados nem no código.
 - **Postura pós-quântica:** o armazenamento usa criptografia simétrica de 256 bits; nossos domínios negociam a troca de chaves híbrida X25519 + ML-KEM-768 com clientes compatíveis, protegendo contra “colher agora, decifrar depois”. O código do Matcha não usa assinaturas RSA nem de curva elíptica: sem passkeys, sem login com Apple ou Google, sem chaves de push; o vínculo de tokens usa ML-DSA-65.
 
 ### Chat privado: criptografia de ponta a ponta
@@ -1279,7 +1279,7 @@ Không dịch vụ hẹn hò nào có thể thành thật hứa rằng sẽ khô
 - **Xoá là mất hẳn:** khi xoá tài khoản, khoá mã hoá bị huỷ trước, khiến cả bản sao lưu cũng không đọc được.
 
 ### Mã hoá khi lưu, hậu lượng tử khi truyền
-- **AES-256-GCM:** tin nhắn, bài đăng, bản nháp, giờ và nơi sinh cùng hoạt động của trợ lý được niêm phong bằng khoá riêng cho từng tài khoản và từng cuộc trò chuyện, gắn với từng dòng dữ liệu. Khoá chính nằm trong Azure Key Vault, không nằm trong cơ sở dữ liệu hay mã nguồn.
+- **AES-256-GCM:** tin nhắn, bài đăng, bản nháp, giờ và nơi sinh cùng hoạt động của trợ lý được niêm phong bằng khoá riêng cho từng tài khoản và từng cuộc trò chuyện, gắn với từng dòng dữ liệu. Khoá chính nằm trong Google Cloud Secret Manager, không nằm trong cơ sở dữ liệu hay mã nguồn.
 - **Sẵn sàng hậu lượng tử:** lưu trữ dùng mã hoá đối xứng 256 bit; các tên miền của chúng tôi thương lượng trao đổi khoá lai X25519 + ML-KEM-768 với máy khách hỗ trợ, chống lại kiểu “thu thập bây giờ, giải mã sau”. Mã nguồn của Matcha không dùng chữ ký RSA hay đường cong elliptic: không passkey, không đăng nhập Apple/Google, không khoá thông báo đẩy; liên kết token dùng ML-DSA-65.
 
 ### Trò chuyện riêng tư: mã hoá đầu cuối

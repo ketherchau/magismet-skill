@@ -125,7 +125,7 @@ Aucun service de rencontre ne peut honnêtement promettre que rien ne fuitera. M
 - **Supprimer, c'est supprimer :** la suppression du compte détruit d'abord ses clés, ce qui rend aussi les sauvegardes illisibles.
 
 ### Chiffré au repos, post-quantique en transit
-- **AES-256-GCM :** messages, publications, brouillons, heure et lieu de naissance et activité de l'assistant sont scellés avec des clés par compte et par conversation, liées à leurs lignes. La clé maîtresse est dans Azure Key Vault, pas dans la base de données ni dans le code.
+- **AES-256-GCM :** messages, publications, brouillons, heure et lieu de naissance et activité de l'assistant sont scellés avec des clés par compte et par conversation, liées à leurs lignes. La clé maîtresse est dans Google Cloud Secret Manager, pas dans la base de données ni dans le code.
 - **Posture post-quantique :** le stockage utilise une cryptographie symétrique de 256 bits ; nos domaines négocient l'échange de clés hybride X25519 + ML-KEM-768 avec les clients compatibles, ce qui protège contre « collecter maintenant, déchiffrer plus tard ». Le code de Matcha n'utilise aucune signature RSA ni à courbe elliptique : pas de passkeys, pas de connexion Apple ou Google, pas de clés de notification push ; la liaison des jetons utilise ML-DSA-65.
 
 ### Chat privé : chiffré de bout en bout

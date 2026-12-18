@@ -125,7 +125,7 @@ No dating service can honestly promise that nothing can ever leak. Matcha assume
 - **Delete means gone:** deleting your account destroys its encryption keys first, which also makes backup copies unreadable (crypto-shredding).
 
 ### Sealed at rest, post-quantum in transit
-- **AES-256-GCM:** messages, posts, drafts, birth time and place, and assistant activity are sealed with per-account and per-chat keys bound to their rows. The master key lives in Azure Key Vault, not in the database or the code.
+- **AES-256-GCM:** messages, posts, drafts, birth time and place, and assistant activity are sealed with per-account and per-chat keys bound to their rows. The master key lives in Google Cloud Secret Manager, not in the database or the code.
 - **Post-quantum posture:** storage uses 256-bit symmetric cryptography; our hostnames negotiate the hybrid X25519 + ML-KEM-768 key exchange with clients that support it, which protects against harvest-now-decrypt-later. Matcha's own code uses no RSA or elliptic-curve signatures: no passkeys, no Apple/Google sign-in, no push keys; token binding uses ML-DSA-65.
 
 ### Private chat: end-to-end encrypted

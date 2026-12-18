@@ -125,7 +125,7 @@ Ningún servicio de citas puede prometer con honestidad que nada se filtrará. M
 - **Borrar es borrar:** al eliminar tu cuenta se destruyen primero sus claves, lo que vuelve ilegibles también las copias de seguridad.
 
 ### Cifrado en reposo, poscuántico en tránsito
-- **AES-256-GCM:** mensajes, publicaciones, borradores, hora y lugar de nacimiento y la actividad del asistente se cifran con claves por cuenta y por chat ligadas a sus filas. La clave maestra vive en Azure Key Vault, no en la base de datos ni en el código.
+- **AES-256-GCM:** mensajes, publicaciones, borradores, hora y lugar de nacimiento y la actividad del asistente se cifran con claves por cuenta y por chat ligadas a sus filas. La clave maestra vive en Google Cloud Secret Manager, no en la base de datos ni en el código.
 - **Postura poscuántica:** el almacenamiento usa criptografía simétrica de 256 bits; nuestros dominios negocian el intercambio híbrido X25519 + ML-KEM-768 con los clientes que lo admiten, lo que protege frente a «recoger ahora, descifrar después». El código de Matcha no usa firmas RSA ni de curva elíptica: sin passkeys, sin inicio de sesión con Apple o Google, sin claves de notificaciones push; el vínculo de tokens usa ML-DSA-65.
 
 ### Chat privado: cifrado de extremo a extremo

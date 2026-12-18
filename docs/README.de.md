@@ -125,7 +125,7 @@ Kein Dating-Dienst kann ehrlich versprechen, dass nie etwas durchsickert. Matcha
 - **Gelöscht heißt weg:** Beim Löschen des Kontos werden zuerst seine Schlüssel vernichtet, so werden auch Backups unlesbar.
 
 ### Verschlüsselt gespeichert, post-quantensicher übertragen
-- **AES-256-GCM:** Nachrichten, Beiträge, Entwürfe, Geburtszeit und -ort sowie Assistentenaktivität werden mit Schlüsseln pro Konto und pro Chat versiegelt und an ihre Zeilen gebunden. Der Hauptschlüssel liegt in Azure Key Vault, nicht in der Datenbank oder im Code.
+- **AES-256-GCM:** Nachrichten, Beiträge, Entwürfe, Geburtszeit und -ort sowie Assistentenaktivität werden mit Schlüsseln pro Konto und pro Chat versiegelt und an ihre Zeilen gebunden. Der Hauptschlüssel liegt in Google Cloud Secret Manager, nicht in der Datenbank oder im Code.
 - **Post-Quanten-Schutz:** Die Speicherung nutzt 256-Bit-Symmetrie; unsere Domains handeln mit unterstützten Clients den hybriden Schlüsselaustausch X25519 + ML-KEM-768 aus, was vor „jetzt mitschneiden, später entschlüsseln“ schützt. Matchas eigener Code nutzt keine RSA- oder Elliptische-Kurven-Signaturen: keine Passkeys, keine Anmeldung mit Apple oder Google, keine Push-Schlüssel; die Token-Bindung nutzt ML-DSA-65.
 
 ### Privater Chat: Ende-zu-Ende-verschlüsselt

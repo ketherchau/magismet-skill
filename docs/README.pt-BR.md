@@ -125,7 +125,7 @@ Nenhum serviço de encontros pode prometer com honestidade que nada vazará. O M
 - **Excluiu, sumiu:** ao excluir a conta, as chaves são destruídas primeiro, tornando os backups ilegíveis também.
 
 ### Cifrado em repouso, pós-quântico em trânsito
-- **AES-256-GCM:** mensagens, publicações, rascunhos, hora e local de nascimento e a atividade do assistente são cifrados com chaves por conta e por conversa, ligadas às suas linhas. A chave mestra fica no Azure Key Vault, não no banco de dados nem no código.
+- **AES-256-GCM:** mensagens, publicações, rascunhos, hora e local de nascimento e a atividade do assistente são cifrados com chaves por conta e por conversa, ligadas às suas linhas. A chave mestra fica no Google Cloud Secret Manager, não no banco de dados nem no código.
 - **Postura pós-quântica:** o armazenamento usa criptografia simétrica de 256 bits; nossos domínios negociam a troca de chaves híbrida X25519 + ML-KEM-768 com clientes compatíveis, protegendo contra “colher agora, decifrar depois”. O código do Matcha não usa assinaturas RSA nem de curva elíptica: sem passkeys, sem login com Apple ou Google, sem chaves de push; o vínculo de tokens usa ML-DSA-65.
 
 ### Chat privado: criptografia de ponta a ponta
