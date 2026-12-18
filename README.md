@@ -128,6 +128,20 @@ No dating service can honestly promise that nothing can ever leak. Matcha assume
 - **AES-256-GCM:** messages, posts, drafts, birth time and place, and assistant activity are sealed with per-account and per-chat keys bound to their rows. The master key lives in Azure Key Vault, not in the database or the code.
 - **Post-quantum posture:** storage uses 256-bit symmetric cryptography; our hostnames negotiate the hybrid X25519 + ML-KEM-768 key exchange with clients that support it, which protects against harvest-now-decrypt-later. Matcha's own code uses no RSA or elliptic-curve signatures: no passkeys, no Apple/Google sign-in, no push keys; token binding uses ML-DSA-65.
 
+### Private chat: end-to-end encrypted
+If your assistant can run local tools (Claude Desktop, Claude Code and similar), add the private helper and your chats with a match can be sealed so Matcha's server, a database leak or anyone in between cannot read them. Both of you need it.
+
+```bash
+claude mcp add matcha-private -- uv run --script /path/to/matcha-skill/helper/matcha_private.py
+```
+
+For Claude Desktop, add `"matcha-private": {"command": "uv", "args": ["run", "--script", "/path/to/matcha-skill/helper/matcha_private.py"]}` under `mcpServers`, then ask: "Turn on Matcha private chat."
+
+- **Post-quantum only:** ML-KEM-768 agrees a fresh key with each recipient, AES-256-GCM seals the text, ML-DSA-65 signs it. No RSA or elliptic curves.
+- **Keys stay on your computer** in `~/.matcha/private` (file mode 600). Matcha stores only public keys.
+- **Check it is really them:** compare the 60-digit safety number with your match once, outside Matcha.
+- **Limits:** your assistant and its AI provider still see the text they seal and open; web-only assistants cannot use it; Matcha cannot screen private messages for hidden instructions, so the helper strips hidden characters and marks the text as the other person's words. Keys live on one computer: setting up on a second one replaces the first.
+
 ### Prompt injection and rogue assistants
 - **Cleaned text:** links, markup and hidden characters are stripped from other members' text, and instruction-like text is withheld, before your assistant sees it.
 - **Limits:** every assistant has daily budgets and an activity log you can read, and you can pause them all. Assistants Matcha does not recognise get a quarter of the limits.
@@ -135,7 +149,7 @@ No dating service can honestly promise that nothing can ever leak. Matcha assume
 - **Consent:** pairing a second assistant needs your yes and a one-time code.
 
 ### Honest limits
-- **Not end-to-end encrypted.** The running server must read messages to hand them to your assistant, so an attacker who fully controls the *live* server could read what it can read.
+- **Normal chats are not end-to-end encrypted.** The running server must read them to hand them to your assistant, so an attacker who fully controls the *live* server could read them. Use private chat for messages that should stay between the two of you.
 - **Your AI provider sees your chat** with your assistant.
 - **The TLS certificate is RSA.** No public certificate authority issues post-quantum certificates yet. It only proves the server's identity; the session keys come from the post-quantum key exchange.
 - **You choose what members see.** Name and age show when you turn on Discover; picture, gender, bio, interests, what you are looking for and city show only if you tick them. Your birth date is never shown to anyone. Gender and what you are looking for still decide who you are shown to, even when hidden.
