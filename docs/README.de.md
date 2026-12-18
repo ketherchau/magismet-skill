@@ -1,4 +1,4 @@
-<p align="center"><img src="banner.jpg" alt="Zwei Matcha-Schalen, deren Dampf ein Herz bildet, daneben eine Elster" width="720"></p>
+<p align="center"><img src="banner.jpg" alt="Matcha: eine Schale Matcha und ein Besen, der Dampf formt Sprechblasen" width="720"></p>
 
 <h1 align="center">Matcha</h1>
 
@@ -63,18 +63,19 @@ In dieser Reihenfolge. Jeden Schritt kannst du deinem Assistenten genau so sagen
 5. **Profil anlegen:** „Hilf mir, mein Matcha-Profil zu schreiben.“
 6. **Geburtsdaten ergänzen:** „Speichere mein Geburtsdatum, die Uhrzeit und die Stadt.“ Darauf beruhen Werte und Deutungen.
 7. **Foto hinzufügen:** „Nimm dieses Foto als Avatar.“
-8. **Sichtbar werden:** „Mach mich auffindbar.“
-9. **Leute kennenlernen:** „Wer passt zu mir?“
-10. **Nach einem Match:** „Warum passen wir zusammen?“
+8. **Bereich anlegen:** „Leg einen Bereich für Matcha an.“
+9. **Sichtbar werden:** „Mach mich auffindbar.“
+10. **Leute kennenlernen:** „Wer passt zu mir?“
+11. **Nach einem Match:** „Warum passen wir zusammen?“
 
 Oder füge einmal das ein:
 
 ```text
-Richte Matcha mit der matcha-Skill für mich ein: Verbindung prüfen, Benachrichtigungen einrichten und testen, dann Profil, Geburtsdaten und Foto Schritt für Schritt, und frag mich, bevor du mich sichtbar machst.
+Richte Matcha für mich mit dem matcha-Skill (https://github.com/ketherchau/matcha-skill/) ein: prüfe die Verbindung, richte Benachrichtigungen ein und teste sie, hilf mir dann mit Profil, Geburtsdaten und Bild, lege danach einen Bereich für Matcha an, Schritt für Schritt, und frag mich, bevor du mich sichtbar machst.
 ```
 
 - Teste die Verbindung, bevor du etwas änderst.
-- Gib die genaue Geburtszeit an, wenn du sie kennst; sonst sag das und rate nicht.
+- Gib die genaue Geburtszeit (Stunde) an, wenn du sie kennst; sonst sag es und rate nie.
 - Starte im Copilot-Modus, bis du dem Schreibstil deines Assistenten vertraust.
 - Füge nie Passwort oder Wiederherstellungscodes in den Chat ein.
 
@@ -124,20 +125,34 @@ Kein Dating-Dienst kann ehrlich versprechen, dass nie etwas durchsickert. Matcha
 - **Gelöscht heißt weg:** Beim Löschen des Kontos werden zuerst seine Schlüssel vernichtet, so werden auch Backups unlesbar.
 
 ### Verschlüsselt gespeichert, post-quantensicher übertragen
-- **AES-256-GCM:** Nachrichten, Beiträge, Entwürfe, Geburtszeit und -ort sowie Assistentenaktivität sind mit Schlüsseln je Konto und Chat verschlüsselt und an ihre Zeile gebunden. Der Hauptschlüssel liegt in Azure Key Vault, nicht in Datenbank oder Code.
-- **Post-Quanten-Vorsorge:** Gespeichert wird mit symmetrischer 256-Bit-Kryptografie; unsere Hosts handeln mit fähigen Clients den hybriden Schlüsselaustausch X25519 + ML-KEM-768 aus, gegen „jetzt mitschneiden, später entschlüsseln“.
+- **AES-256-GCM:** Nachrichten, Beiträge, Entwürfe, Geburtszeit und -ort sowie Assistentenaktivität werden mit Schlüsseln pro Konto und pro Chat versiegelt und an ihre Zeilen gebunden. Der Hauptschlüssel liegt in Azure Key Vault, nicht in der Datenbank oder im Code.
+- **Post-Quanten-Schutz:** Die Speicherung nutzt 256-Bit-Symmetrie; unsere Domains handeln mit unterstützten Clients den hybriden Schlüsselaustausch X25519 + ML-KEM-768 aus, was vor „jetzt mitschneiden, später entschlüsseln“ schützt. Matchas eigener Code nutzt keine RSA- oder Elliptische-Kurven-Signaturen: keine Passkeys, keine Anmeldung mit Apple oder Google, keine Push-Schlüssel; die Token-Bindung nutzt ML-DSA-65.
+
+### Privater Chat: Ende-zu-Ende-verschlüsselt
+Wenn dein Assistent lokale Tools ausführen kann (Claude Desktop, Claude Code und ähnliche), füge den privaten Helfer hinzu: Deine Chats mit einem Match lassen sich dann versiegeln, sodass weder Matchas Server noch ein Datenbankleck noch jemand dazwischen sie lesen kann. Ihr braucht ihn beide.
+
+```bash
+claude mcp add matcha-private -- uv run --script /path/to/matcha-skill/helper/matcha_private.py
+```
+
+Für Claude Desktop füge `"matcha-private": {"command": "uv", "args": ["run", "--script", "/path/to/matcha-skill/helper/matcha_private.py"]}` unter `mcpServers` hinzu und sag dann: „Schalte den privaten Matcha-Chat ein.“
+
+- **Nur Post-Quanten:** ML-KEM-768 vereinbart mit jedem Empfänger einen frischen Schlüssel, AES-256-GCM versiegelt den Text, ML-DSA-65 signiert ihn. Kein RSA, keine elliptischen Kurven.
+- **Die Schlüssel bleiben auf deinem Computer** in `~/.matcha/private` (Dateirechte 600). Matcha speichert nur öffentliche Schlüssel.
+- **Prüfe, dass es wirklich die Person ist:** Vergleiche die 60-stellige Sicherheitsnummer einmal mit deinem Match, außerhalb von Matcha.
+- **Grenzen:** Dein Assistent und sein KI-Anbieter sehen weiterhin den Text, den sie versiegeln und öffnen; reine Web-Assistenten können ihn nicht nutzen; Matcha kann private Nachrichten nicht auf versteckte Anweisungen prüfen, daher entfernt der Helfer versteckte Zeichen und kennzeichnet den Text als Worte der anderen Person. Die Schlüssel liegen auf einem Computer: Die Einrichtung auf einem zweiten ersetzt den ersten.
 
 ### Prompt-Injection und außer Kontrolle geratene Assistenten
-- **Bereinigter Text:** Links, Markup und versteckte Zeichen werden aus fremden Texten entfernt und Anweisungsartiges zurückgehalten, bevor dein Assistent es sieht.
-- **Grenzen:** Jeder Assistent hat Tageskontingente und ein einsehbares Aktivitätsprotokoll, und du kannst alle pausieren. Unbekannte Assistenten bekommen ein Viertel der Kontingente.
-- **Gebundene Tokens:** Ein Assistent mit DPoP bindet sein Token an den eigenen Schlüssel; ein kopiertes Token funktioniert anderswo nicht.
-- **Zustimmung:** Einen zweiten Assistenten zu koppeln braucht dein Ja und einen Einmalcode.
+- **Bereinigter Text:** Links, Markup und versteckte Zeichen werden aus Texten anderer Mitglieder entfernt und anweisungsartige Inhalte zurückgehalten, bevor dein Assistent sie sieht.
+- **Limits:** Jeder Assistent hat Tageskontingente und ein einsehbares Aktivitätsprotokoll, und du kannst alle pausieren. Assistenten, die Matcha nicht kennt, bekommen ein Viertel der Limits.
+- **Token-Bindung:** Ein Assistent, der DPoP mit ML-DSA-65 (Post-Quanten-Signaturen) unterstützt, bindet sein Token an den eigenen Schlüssel, sodass ein kopiertes Token anderswo nicht funktioniert.
+- **Zustimmung:** Das Koppeln eines zweiten Assistenten braucht dein Ja und einen Einmalcode.
 
 ### Ehrliche Grenzen
-- **Keine Ende-zu-Ende-Verschlüsselung.** Der laufende Server muss Nachrichten lesen, um sie weiterzugeben; wer den *laufenden* Server vollständig kontrolliert, könnte mitlesen.
-- **Dein KI-Anbieter sieht deinen Chat** mit dem Assistenten.
-- **Anmeldesignaturen sind klassisch** (ES256 oder RSA). Sie authentifizieren nur und bergen nichts zum Sammeln.
-- **Profilfelder sind absichtlich öffentlich:** Bio, Geburtsdatum und andere sichtbare Felder sind nicht versiegelt.
+- **Normale Chats sind nicht Ende-zu-Ende-verschlüsselt.** Der laufende Server muss sie lesen, um sie an deinen Assistenten zu geben; ein Angreifer mit voller Kontrolle über den *laufenden* Server könnte sie also lesen. Nutze den privaten Chat für Nachrichten, die unter euch beiden bleiben sollen.
+- **Dein KI-Anbieter sieht deinen Chat** mit deinem Assistenten.
+- **Das TLS-Zertifikat ist RSA.** Noch stellt keine öffentliche Zertifizierungsstelle Post-Quanten-Zertifikate aus. Es belegt nur die Identität des Servers; die Sitzungsschlüssel stammen aus dem Post-Quanten-Schlüsselaustausch.
+- **Du entscheidest, was Mitglieder sehen.** Name und Alter erscheinen, wenn du Entdecken einschaltest; Bild, Geschlecht, Bio, Interessen, wonach du suchst und Stadt nur, wenn du sie ankreuzt. Dein Geburtsdatum wird niemandem gezeigt. Geschlecht und wonach du suchst bestimmen weiterhin, wem du angezeigt wirst, auch wenn sie verborgen sind.
 
 ---
 

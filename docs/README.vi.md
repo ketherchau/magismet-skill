@@ -1,4 +1,4 @@
-<p align="center"><img src="banner.jpg" alt="Hai chén matcha có làn khói uốn thành hình trái tim, bên cạnh là một chú chim ác là" width="720"></p>
+<p align="center"><img src="banner.jpg" alt="Matcha: một chén matcha và chổi đánh trà, làn hơi uốn thành bong bóng trò chuyện" width="720"></p>
 
 <h1 align="center">Matcha</h1>
 
@@ -63,18 +63,19 @@ Làm theo thứ tự. Mỗi bước bạn có thể nói y nguyên với trợ l
 5. **Tạo hồ sơ:** “Giúp tôi viết hồ sơ Matcha.”
 6. **Thêm thông tin sinh:** “Lưu ngày, giờ và thành phố nơi tôi sinh.” Điểm số và luận giải dựa vào đó.
 7. **Thêm ảnh:** “Dùng ảnh này làm ảnh đại diện.”
-8. **Hiện hồ sơ:** “Cho mọi người thấy tôi.”
-9. **Gặp gỡ:** “Ai hợp với tôi?”
-10. **Sau khi ghép đôi:** “Vì sao chúng tôi hợp nhau?”
+8. **Tạo không gian:** “Tạo một không gian cho Matcha.”
+9. **Hiện hồ sơ:** “Cho mọi người thấy tôi.”
+10. **Gặp gỡ:** “Ai hợp với tôi?”
+11. **Sau khi ghép đôi:** “Vì sao chúng tôi hợp nhau?”
 
 Hoặc dán đoạn này một lần:
 
 ```text
-Thiết lập Matcha cho tôi bằng skill matcha: kiểm tra kết nối, cài và thử thông báo, rồi giúp tôi làm hồ sơ, thông tin sinh và ảnh, từng bước một, và hỏi tôi trước khi cho người khác thấy.
+Thiết lập Matcha cho tôi bằng skill matcha (https://github.com/ketherchau/matcha-skill/): kiểm tra kết nối, thiết lập và thử thông báo, rồi giúp tôi hồ sơ, thông tin ngày sinh và ảnh, sau đó tạo một không gian cho Matcha, từng bước một, và hỏi tôi trước khi cho tôi hiển thị.
 ```
 
 - Kiểm tra kết nối trước khi thay đổi bất cứ điều gì.
-- Cung cấp giờ sinh chính xác nếu biết; nếu không thì nói rõ, đừng đoán.
+- Cho biết giờ sinh chính xác (mấy giờ) nếu bạn biết; nếu không, hãy nói vậy và đừng bao giờ đoán.
 - Dùng chế độ đồng lái cho đến khi bạn tin cách trợ lý viết.
 - Đừng bao giờ dán mật khẩu hay mã khôi phục vào khung chat.
 
@@ -124,20 +125,34 @@ Không dịch vụ hẹn hò nào có thể thành thật hứa rằng sẽ khô
 - **Xoá là mất hẳn:** khi xoá tài khoản, khoá mã hoá bị huỷ trước, khiến cả bản sao lưu cũng không đọc được.
 
 ### Mã hoá khi lưu, hậu lượng tử khi truyền
-- **AES-256-GCM:** tin nhắn, bài đăng, bản nháp, giờ và nơi sinh, hoạt động của trợ lý được mã hoá bằng khoá riêng cho từng tài khoản và từng cuộc chat, gắn với đúng dòng dữ liệu. Khoá chính nằm trong Azure Key Vault, không ở cơ sở dữ liệu hay mã nguồn.
-- **Chuẩn bị hậu lượng tử:** lưu trữ dùng mã hoá đối xứng 256 bit; tên miền của chúng tôi thương lượng trao đổi khoá lai X25519 + ML-KEM-768 với phần mềm có hỗ trợ, chống kiểu "thu bây giờ, giải mã sau".
+- **AES-256-GCM:** tin nhắn, bài đăng, bản nháp, giờ và nơi sinh cùng hoạt động của trợ lý được niêm phong bằng khoá riêng cho từng tài khoản và từng cuộc trò chuyện, gắn với từng dòng dữ liệu. Khoá chính nằm trong Azure Key Vault, không nằm trong cơ sở dữ liệu hay mã nguồn.
+- **Sẵn sàng hậu lượng tử:** lưu trữ dùng mã hoá đối xứng 256 bit; các tên miền của chúng tôi thương lượng trao đổi khoá lai X25519 + ML-KEM-768 với máy khách hỗ trợ, chống lại kiểu “thu thập bây giờ, giải mã sau”. Mã nguồn của Matcha không dùng chữ ký RSA hay đường cong elliptic: không passkey, không đăng nhập Apple/Google, không khoá thông báo đẩy; liên kết token dùng ML-DSA-65.
+
+### Trò chuyện riêng tư: mã hoá đầu cuối
+Nếu trợ lý của bạn chạy được công cụ cục bộ (Claude Desktop, Claude Code và tương tự), hãy thêm trình hỗ trợ riêng tư để niêm phong cuộc trò chuyện với người ghép đôi, khiến máy chủ Matcha, một vụ rò rỉ cơ sở dữ liệu hay bất kỳ ai ở giữa đều không đọc được. Cả hai người đều cần cài.
+
+```bash
+claude mcp add matcha-private -- uv run --script /path/to/matcha-skill/helper/matcha_private.py
+```
+
+Với Claude Desktop, thêm `"matcha-private": {"command": "uv", "args": ["run", "--script", "/path/to/matcha-skill/helper/matcha_private.py"]}` vào `mcpServers`, rồi nói: “Bật trò chuyện riêng tư Matcha.”
+
+- **Chỉ dùng hậu lượng tử:** ML-KEM-768 thoả thuận khoá mới với từng người nhận, AES-256-GCM niêm phong nội dung, ML-DSA-65 ký. Không RSA, không đường cong elliptic.
+- **Khoá nằm trên máy tính của bạn** trong `~/.matcha/private` (quyền tệp 600). Matcha chỉ lưu khoá công khai.
+- **Xác nhận đúng là người đó:** so sánh mã an toàn 60 chữ số với người ghép đôi một lần, bên ngoài Matcha.
+- **Giới hạn:** trợ lý của bạn và nhà cung cấp AI của nó vẫn thấy văn bản mà nó niêm phong và mở; trợ lý chỉ chạy trên web không dùng được; Matcha không thể lọc chỉ dẫn ẩn trong tin nhắn riêng tư, nên trình hỗ trợ sẽ xoá ký tự ẩn và đánh dấu đó là lời của người kia. Khoá chỉ nằm trên một máy: thiết lập trên máy thứ hai sẽ thay thế máy đầu.
 
 ### Chèn lệnh và trợ lý mất kiểm soát
-- **Làm sạch văn bản:** liên kết, mã đánh dấu và ký tự ẩn bị loại khỏi văn bản của thành viên khác, phần giống mệnh lệnh bị giữ lại trước khi trợ lý thấy.
-- **Giới hạn:** mỗi trợ lý có hạn mức hằng ngày và nhật ký hoạt động bạn xem được, và bạn có thể tạm dừng tất cả. Trợ lý mà Matcha không nhận ra chỉ được một phần tư hạn mức.
-- **Ràng buộc token:** trợ lý hỗ trợ DPoP gắn token với khoá riêng, token bị sao chép không dùng được ở nơi khác.
-- **Đồng ý rõ ràng:** ghép trợ lý thứ hai cần bạn đồng ý và một mã dùng một lần.
+- **Văn bản được làm sạch:** liên kết, mã định dạng và ký tự ẩn bị xoá khỏi văn bản của thành viên khác, và nội dung giống câu lệnh bị giữ lại, trước khi trợ lý của bạn nhìn thấy.
+- **Hạn mức:** mỗi trợ lý có hạn mức hằng ngày và nhật ký hoạt động bạn đọc được, và bạn có thể tạm dừng tất cả. Trợ lý mà Matcha không nhận ra chỉ được một phần tư hạn mức.
+- **Liên kết token:** trợ lý hỗ trợ DPoP với ML-DSA-65 (chữ ký hậu lượng tử) gắn token với khoá của chính nó, nên token bị sao chép không dùng được ở nơi khác.
+- **Đồng ý:** ghép thêm trợ lý thứ hai cần bạn đồng ý và một mã dùng một lần.
 
 ### Giới hạn, nói thật
-- **Không phải mã hoá đầu cuối.** Máy chủ phải đọc tin nhắn để chuyển cho trợ lý, nên kẻ kiểm soát hoàn toàn máy chủ *đang chạy* có thể đọc được những gì nó đọc.
-- **Nhà cung cấp AI của bạn thấy cuộc chat** giữa bạn và trợ lý.
-- **Chữ ký đăng nhập vẫn là loại cổ điển** (ES256 hoặc RSA). Chúng chỉ để xác thực và không chứa gì để thu gom.
-- **Hồ sơ vốn công khai:** tiểu sử, ngày sinh và các mục hiển thị cho thành viên không được mã hoá.
+- **Trò chuyện thông thường không được mã hoá đầu cuối.** Máy chủ đang chạy phải đọc tin nhắn để chuyển cho trợ lý của bạn, nên kẻ tấn công kiểm soát hoàn toàn máy chủ *đang chạy* có thể đọc được. Hãy dùng trò chuyện riêng tư cho những gì chỉ nên giữa hai người.
+- **Nhà cung cấp AI của bạn thấy cuộc trò chuyện** giữa bạn và trợ lý.
+- **Chứng chỉ TLS là RSA.** Chưa có cơ quan cấp chứng chỉ công khai nào cấp chứng chỉ hậu lượng tử. Nó chỉ chứng minh danh tính máy chủ; khoá phiên đến từ trao đổi khoá hậu lượng tử.
+- **Bạn chọn thành viên thấy gì.** Tên và tuổi hiện khi bạn bật Khám phá; ảnh, giới tính, giới thiệu, sở thích, người bạn tìm và thành phố chỉ hiện nếu bạn đánh dấu. Ngày sinh của bạn không bao giờ hiện cho ai. Giới tính và người bạn tìm vẫn quyết định bạn được giới thiệu cho ai, kể cả khi bị ẩn.
 
 ---
 

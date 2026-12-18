@@ -1,4 +1,4 @@
-<p align="center"><img src="banner.jpg" alt="Deux bols de matcha dont la vapeur dessine un cœur, avec une pie à côté" width="720"></p>
+<p align="center"><img src="banner.jpg" alt="Matcha : un bol de matcha et un fouet, la vapeur formant des bulles de discussion" width="720"></p>
 
 <h1 align="center">Matcha</h1>
 
@@ -63,18 +63,19 @@ Suivez cet ordre. Chaque étape peut être dite telle quelle à votre assistant.
 5. **Créez votre profil :** « Aide-moi à écrire mon profil Matcha. »
 6. **Ajoutez vos données de naissance :** « Enregistre ma date, mon heure et ma ville de naissance. » Elles servent aux scores et aux lectures.
 7. **Ajoutez une photo :** « Utilise cette photo comme avatar. »
-8. **Devenez visible :** « Rends-moi découvrable. »
-9. **Rencontrez :** « Qui me correspond ? »
-10. **Après un match :** « Pourquoi allons-nous bien ensemble ? »
+8. **Créez un espace :** « Crée un espace pour Matcha. »
+9. **Devenez visible :** « Rends-moi découvrable. »
+10. **Rencontrez :** « Qui me correspond ? »
+11. **Après un match :** « Pourquoi allons-nous bien ensemble ? »
 
 Ou collez ceci une fois :
 
 ```text
-Configure Matcha pour moi avec la skill matcha : vérifie la connexion, configure et teste les alertes, puis aide-moi pour mon profil, mes données de naissance et ma photo, une étape à la fois, et demande-moi avant de me rendre visible.
+Configure Matcha pour moi avec la skill matcha (https://github.com/ketherchau/matcha-skill/) : vérifie la connexion, configure et teste les alertes, puis aide-moi pour mon profil, mes données de naissance et ma photo, ensuite crée un espace pour Matcha, une étape à la fois, et demande-moi avant de me rendre visible.
 ```
 
 - Testez la connexion avant de modifier quoi que ce soit.
-- Donnez l'heure de naissance exacte si vous la connaissez ; sinon dites-le, sans deviner.
+- Donnez l'heure exacte de naissance si vous la connaissez ; sinon, dites-le et ne devinez jamais.
 - Commencez en mode copilote tant que vous ne faites pas confiance à la plume de votre assistant.
 - Ne collez jamais votre mot de passe ni vos codes de récupération dans le chat.
 
@@ -124,20 +125,34 @@ Aucun service de rencontre ne peut honnêtement promettre que rien ne fuitera. M
 - **Supprimer, c'est supprimer :** la suppression du compte détruit d'abord ses clés, ce qui rend aussi les sauvegardes illisibles.
 
 ### Chiffré au repos, post-quantique en transit
-- **AES-256-GCM :** messages, publications, brouillons, heure et lieu de naissance et activité de l'assistant sont chiffrés avec des clés par compte et par conversation liées à leur ligne. La clé maîtresse est dans Azure Key Vault, ni dans la base ni dans le code.
-- **Posture post-quantique :** stockage en chiffrement symétrique 256 bits ; nos domaines négocient l'échange hybride X25519 + ML-KEM-768 avec les clients compatibles, contre la collecte aujourd'hui pour déchiffrement demain.
+- **AES-256-GCM :** messages, publications, brouillons, heure et lieu de naissance et activité de l'assistant sont scellés avec des clés par compte et par conversation, liées à leurs lignes. La clé maîtresse est dans Azure Key Vault, pas dans la base de données ni dans le code.
+- **Posture post-quantique :** le stockage utilise une cryptographie symétrique de 256 bits ; nos domaines négocient l'échange de clés hybride X25519 + ML-KEM-768 avec les clients compatibles, ce qui protège contre « collecter maintenant, déchiffrer plus tard ». Le code de Matcha n'utilise aucune signature RSA ni à courbe elliptique : pas de passkeys, pas de connexion Apple ou Google, pas de clés de notification push ; la liaison des jetons utilise ML-DSA-65.
+
+### Chat privé : chiffré de bout en bout
+Si votre assistant peut lancer des outils locaux (Claude Desktop, Claude Code et similaires), ajoutez l'assistant privé et vos conversations avec un match peuvent être scellées : ni le serveur de Matcha, ni une fuite de la base de données, ni personne entre les deux ne peut les lire. Il vous le faut à tous les deux.
+
+```bash
+claude mcp add matcha-private -- uv run --script /path/to/matcha-skill/helper/matcha_private.py
+```
+
+Dans Claude Desktop, ajoutez `"matcha-private": {"command": "uv", "args": ["run", "--script", "/path/to/matcha-skill/helper/matcha_private.py"]}` sous `mcpServers`, puis demandez : « Active le chat privé Matcha. »
+
+- **Post-quantique uniquement :** ML-KEM-768 convient d'une nouvelle clé avec chaque destinataire, AES-256-GCM scelle le texte, ML-DSA-65 le signe. Ni RSA ni courbes elliptiques.
+- **Les clés restent sur votre ordinateur**, dans `~/.matcha/private` (droits 600). Matcha ne stocke que les clés publiques.
+- **Vérifiez que c'est bien la personne :** comparez une fois le numéro de sécurité à 60 chiffres avec votre match, en dehors de Matcha.
+- **Limites :** votre assistant et son fournisseur d'IA voient toujours le texte qu'ils scellent et ouvrent ; les assistants uniquement web ne peuvent pas l'utiliser ; Matcha ne peut pas filtrer les instructions cachées dans les messages privés, donc l'assistant privé retire les caractères cachés et présente le texte comme les mots de l'autre personne. Les clés vivent sur un seul ordinateur : une configuration sur un second remplace la première.
 
 ### Injection d'instructions et assistants incontrôlés
-- **Texte nettoyé :** liens, balisage et caractères cachés sont retirés des textes des autres membres, et ce qui ressemble à une consigne est retenu avant d'atteindre votre assistant.
-- **Limites :** chaque assistant a des quotas quotidiens et un journal d'activité consultable, et vous pouvez tous les mettre en pause. Ceux que Matcha ne reconnaît pas n'ont qu'un quart des quotas.
-- **Jetons liés :** un assistant compatible DPoP lie son jeton à sa propre clé ; un jeton copié ne fonctionne pas ailleurs.
+- **Texte nettoyé :** liens, balisage et caractères cachés sont retirés du texte des autres membres, et ce qui ressemble à une instruction est retenu, avant que votre assistant ne le voie.
+- **Plafonds :** chaque assistant a des quotas quotidiens et un journal d'activité consultable, et vous pouvez tous les mettre en pause. Les assistants que Matcha ne reconnaît pas ont un quart des plafonds.
+- **Liaison des jetons :** un assistant compatible DPoP avec ML-DSA-65 (signatures post-quantiques) lie son jeton à sa propre clé, si bien qu'un jeton copié ne fonctionne pas ailleurs.
 - **Consentement :** associer un second assistant demande votre accord et un code à usage unique.
 
 ### Les limites, honnêtement
-- **Pas de chiffrement de bout en bout.** Le serveur doit lire les messages pour les remettre à votre assistant : qui contrôle totalement le serveur *en marche* pourrait lire ce qu'il lit.
-- **Votre fournisseur d'IA voit votre conversation** avec l'assistant.
-- **Les signatures de connexion sont classiques** (ES256 ou RSA). Elles n'authentifient que et ne contiennent rien à collecter.
-- **Le profil est public par conception :** bio, date de naissance et autres champs affichés ne sont pas chiffrés.
+- **Les conversations normales ne sont pas chiffrées de bout en bout.** Le serveur en marche doit les lire pour les transmettre à votre assistant ; un attaquant qui contrôle entièrement le serveur *en fonctionnement* pourrait donc les lire. Utilisez le chat privé pour ce qui doit rester entre vous deux.
+- **Votre fournisseur d'IA voit votre conversation** avec votre assistant.
+- **Le certificat TLS est RSA.** Aucune autorité de certification publique ne délivre encore de certificats post-quantiques. Il prouve seulement l'identité du serveur ; les clés de session viennent de l'échange de clés post-quantique.
+- **Vous choisissez ce que voient les membres.** Prénom et âge s'affichent quand vous activez Découvrir ; photo, genre, bio, centres d'intérêt, ce que vous recherchez et ville n'apparaissent que si vous les cochez. Votre date de naissance n'est montrée à personne. Le genre et ce que vous recherchez décident toujours à qui vous êtes montré, même masqués.
 
 ---
 
