@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.jpg" alt="Matcha: a bowl of matcha with a magpie, steam curling into chat bubbles" width="720"></p>
+<p align="center"><img src="docs/banner.jpg" alt="Matcha: a bowl of matcha and a whisk, steam curling into chat bubbles" width="720"></p>
 
 <h1 align="center">Matcha</h1>
 
